@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title id="page-title">Project Detail | Persona 3 Reload Portfolio</title>
   <link rel="shortcut icon" href="assets/favicon.png" type="image/x-icon">
   <meta name="theme-color" content="#001233">
@@ -11,7 +11,7 @@
   <link rel="preload" href="fonts/Rodin Pro EB.otf" as="font" type="font/otf" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&display=swap"></noscript>
-  <link rel="stylesheet" href="css/style.css?v=38">
+  <link rel="stylesheet" href="css/style.css?v=40">
   <style>
     /* Styling khusus Project Detail Page Persona 3 Reload */
     body.project-detail-screen {
@@ -237,10 +237,129 @@
       transform: translateX(-4px);
     }
 
+    .detail-numeral {
+      font-family: var(--font-rodin);
+      font-size: 5rem;
+      font-weight: 900;
+      font-style: italic;
+      color: rgba(22, 207, 251, 0.2);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 1023px) {
+      #detail-bg-video {
+        object-position: 82% center;
+      }
+
+      .slink-video-overlay {
+        background: rgba(0, 10, 28, 0.55) !important;
+      }
+    }
+
     @media (max-width: 900px) {
       .detail-main-layout {
         grid-template-columns: 1fr;
         gap: 2rem;
+      }
+
+      .detail-header-row {
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .detail-numeral {
+        font-size: 3.5rem;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .detail-container {
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: max(1.25rem, env(safe-area-inset-top)) 1rem max(1.5rem, env(safe-area-inset-bottom)) 1rem;
+      }
+
+      .detail-header-row {
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .detail-profile-name {
+        font-size: 0.8rem;
+        margin-bottom: 1.2rem;
+      }
+
+      .detail-container .p3r-geometric-header {
+        width: min(76vw, 310px);
+        height: 58px;
+        margin-bottom: 0;
+      }
+
+      #banner-title {
+        font-size: clamp(1.35rem, 5.6vw, 2rem);
+        white-space: nowrap;
+        margin-left: 1rem;
+      }
+
+      .detail-numeral {
+        font-size: 2.6rem;
+        flex-shrink: 0;
+      }
+
+      .detail-card {
+        padding: 1.4rem 1.2rem;
+        transform: none;
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+      }
+
+      .detail-card > * {
+        transform: none;
+      }
+
+      .detail-project-title {
+        font-size: clamp(1.6rem, 7vw, 2.3rem);
+      }
+
+      .detail-project-tagline {
+        font-size: 0.98rem;
+        margin-bottom: 1.2rem;
+      }
+
+      .detail-text-block {
+        font-size: 0.92rem;
+        line-height: 1.65;
+      }
+
+      .detail-info-box {
+        padding: 1.2rem 1.2rem;
+      }
+
+      .detail-bottom-hud {
+        position: static;
+        padding-top: 0.5rem;
+        justify-content: flex-end;
+      }
+
+      .detail-bottom-hud .slink-hud-btn {
+        min-height: 44px;
+        padding: 0.45rem 1.1rem;
+      }
+
+      #detail-back-btn .control-key {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .detail-actions-row {
+        flex-direction: column;
+      }
+
+      .p3r-btn-primary {
+        width: 100%;
+        justify-content: center;
       }
     }
   </style>
@@ -279,7 +398,7 @@
       </div>
 
       <!-- Roman Numeral Accent -->
-      <div id="project-numeral" style="font-family: var(--font-rodin); font-size: 5rem; font-weight: 900; font-style: italic; color: rgba(22, 207, 251, 0.2); line-height: 1;">
+      <div id="project-numeral" class="detail-numeral">
         I
       </div>
     </div>

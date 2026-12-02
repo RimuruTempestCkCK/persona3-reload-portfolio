@@ -255,7 +255,7 @@ const modalTitle = document.getElementById("modal-title");
 const modalSummary = document.getElementById("modal-summary");
 const modalCardsContainer = document.getElementById("modal-cards-container");
 const modalCloseBtn = document.getElementById("modal-close-btn");
-const modalFooterCloseBtn = document.getElementById("modal-footer-close-btn");
+const modalFooterCloseBtn = document.getElementById("modal-footer-close-btn") || document.getElementById("modal-footer-close");
 
 // DOM Elements: Project Screen (S.Link)
 const projectPage = document.getElementById("project-page");
@@ -284,7 +284,8 @@ const aboutBackBtn = document.getElementById("about-back-btn");
 const contactPage = document.getElementById("contact-page");
 const contactBgVideo = document.getElementById("contact-bg-video");
 const contactBackBtn = document.getElementById("contact-back-btn");
-const contactMailRows = document.querySelectorAll(".p3r-mail-row");
+const contactMailRows = document.querySelectorAll(".p3r-mail-row:not(.p3r-mail-row-empty)");
+const supportsFineHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 // DOM Elements: Loading Screen
 const loadingScreen = document.getElementById("loading-screen");
@@ -366,9 +367,7 @@ async function loadAudioBuffers() {
     }
   } catch (_) {}
 }
-if (window.innerWidth >= 1024) {
-  loadAudioBuffers();
-}
+loadAudioBuffers();
 
 // Clean unified audio playback dispatcher
 function playAudioChannel({
@@ -489,6 +488,14 @@ async function unlockAudioEngine() {
       hasMenuUtamaSFXPlayed = true;
     }
   }
+
+  if (isStarted && !isProjectPageOpen && !isSkillPageOpen && !isAboutPageOpen && !isContactPageOpen) {
+    if (hasSwitchedToLoop && bgVideoLoop && bgVideoLoop.paused) {
+      bgVideoLoop.play().catch(() => {});
+    } else if (!hasSwitchedToLoop && bgVideoIntro && bgVideoIntro.paused) {
+      bgVideoIntro.play().catch(() => {});
+    }
+  }
 }
 
 ["pointerdown", "mousedown", "touchstart", "touchend", "click", "keydown", "focus"].forEach((evt) => {
@@ -531,6 +538,7 @@ function renderOptions() {
       <svg
         width="950"
         height="200"
+        viewBox="0 0 950 200"
         xmlns="http://www.w3.org/2000/svg"
         class="option-svg"
         style="transform: translate(${opt.offsetX}px, ${opt.offsetY}px) rotate(${opt.rotation}deg);"
@@ -585,11 +593,13 @@ function renderOptions() {
 
     // Interactive event triggers
     const hitbox = item.querySelector(".option-hitbox");
-    hitbox.addEventListener("mouseenter", () => {
-      if (selectedIndex !== index) {
-        setIndex(index);
-      }
-    });
+    if (supportsFineHover) {
+      hitbox.addEventListener("mouseenter", () => {
+        if (selectedIndex !== index) {
+          setIndex(index);
+        }
+      });
+    }
 
     hitbox.addEventListener("click", (e) => {
       setIndex(index);
@@ -767,20 +777,22 @@ function executeWavyReveal({
     videoEl.play().catch(() => {});
   }
 
+  const wavePoints = window.innerWidth < 768 ? 40 : 72;
+
   const anim = pageEl.animate([
     { 
-      clipPath: generateWavyPolygon(origin.x, origin.y, 0, 72, 7, 0.085, 14, 0.035, 0.0, 1.25, 1.05) 
+      clipPath: generateWavyPolygon(origin.x, origin.y, 0, wavePoints, 7, 0.085, 14, 0.035, 0.0, 1.25, 1.05) 
     },
     { 
-      clipPath: generateWavyPolygon(origin.x + 22, origin.y - 12, targetRadius * 0.45, 72, 7, 0.09, 14, 0.035, 1.2, 1.25, 1.05),
+      clipPath: generateWavyPolygon(origin.x + 22, origin.y - 12, targetRadius * 0.45, wavePoints, 7, 0.09, 14, 0.035, 1.2, 1.25, 1.05),
       offset: 0.38
     },
     { 
-      clipPath: generateWavyPolygon(origin.x + 10, origin.y - 5, targetRadius * 0.85, 72, 7, 0.075, 14, 0.025, 2.2, 1.20, 1.05),
+      clipPath: generateWavyPolygon(origin.x + 10, origin.y - 5, targetRadius * 0.85, wavePoints, 7, 0.075, 14, 0.025, 2.2, 1.20, 1.05),
       offset: 0.70
     },
     { 
-      clipPath: generateWavyPolygon(origin.x, origin.y, targetRadius, 72, 7, 0.05, 14, 0.015, 3.4, 1.15, 1.02) 
+      clipPath: generateWavyPolygon(origin.x, origin.y, targetRadius, wavePoints, 7, 0.05, 14, 0.015, 3.4, 1.15, 1.02) 
     }
   ], {
     duration,
@@ -824,20 +836,22 @@ function executeWavyClose({
   pageEl.classList.remove("active");
   pageEl.classList.add("circle-transitioning");
 
+  const wavePoints = window.innerWidth < 768 ? 40 : 72;
+
   const anim = pageEl.animate([
     { 
-      clipPath: generateWavyPolygon(exitOrigin.x, exitOrigin.y, targetRadius, 72, 9, 0.07, 18, 0.025, 0.0, 1.15, 1.25) 
+      clipPath: generateWavyPolygon(exitOrigin.x, exitOrigin.y, targetRadius, wavePoints, 9, 0.07, 18, 0.025, 0.0, 1.15, 1.25) 
     },
     { 
-      clipPath: generateWavyPolygon(exitOrigin.x - 20, exitOrigin.y - 12, targetRadius * 0.80, 72, 9, 0.08, 18, 0.03, 1.0, 1.15, 1.25),
+      clipPath: generateWavyPolygon(exitOrigin.x - 20, exitOrigin.y - 12, targetRadius * 0.80, wavePoints, 9, 0.08, 18, 0.03, 1.0, 1.15, 1.25),
       offset: 0.32
     },
     { 
-      clipPath: generateWavyPolygon(exitOrigin.x - 28, exitOrigin.y - 18, targetRadius * 0.42, 72, 9, 0.085, 18, 0.03, 2.0, 1.15, 1.25),
+      clipPath: generateWavyPolygon(exitOrigin.x - 28, exitOrigin.y - 18, targetRadius * 0.42, wavePoints, 9, 0.085, 18, 0.03, 2.0, 1.15, 1.25),
       offset: 0.65
     },
     { 
-      clipPath: generateWavyPolygon(exitOrigin.x, exitOrigin.y, 0, 72, 9, 0.08, 18, 0.025, 3.0, 1.15, 1.25) 
+      clipPath: generateWavyPolygon(exitOrigin.x, exitOrigin.y, 0, wavePoints, 9, 0.08, 18, 0.025, 3.0, 1.15, 1.25) 
     }
   ], {
     duration,
@@ -901,11 +915,13 @@ function renderSlinkCards() {
       </div>
     `;
 
-    card.addEventListener("mouseenter", () => {
-      if (isProjectPageOpen && !isWavyTransitionRunning && selectedSlinkIndex !== idx) {
-        selectSlinkCard(idx);
-      }
-    });
+    if (supportsFineHover) {
+      card.addEventListener("mouseenter", () => {
+        if (isProjectPageOpen && !isWavyTransitionRunning && selectedSlinkIndex !== idx) {
+          selectSlinkCard(idx);
+        }
+      });
+    }
 
     card.addEventListener("click", () => {
       if (isProjectPageOpen && !isWavyTransitionRunning) {
@@ -1480,7 +1496,12 @@ if (contactBackBtn) contactBackBtn.addEventListener("click", closeContactPage);
 
 if (contactMailRows && contactMailRows.length > 0) {
   contactMailRows.forEach((row, idx) => {
-    row.addEventListener("mouseenter", () => {
+    if (supportsFineHover) {
+      row.addEventListener("mouseenter", () => {
+        selectContactRow(idx);
+      });
+    }
+    row.addEventListener("click", () => {
       selectContactRow(idx);
     });
   });
@@ -1605,16 +1626,7 @@ window.triggerContactPhoneAnimation = triggerContactPhoneAnimation;
 window.playWavyCircleTransition = playWavyCircleTransition;
 
 // URL Navigation Shortcuts & Responsive Init
-if (window.innerWidth < 1024) {
-  // Mobile / Small screen mode: cleanly dismiss loading HUD and exit immediately
-  if (loadingScreen) loadingScreen.style.display = "none";
-  window.addEventListener("resize", () => {
-    if (window.innerWidth >= 1024 && !isStarted) {
-      loadAudioBuffers();
-      startLoadingSequence();
-    }
-  }, { once: true });
-} else if (urlParams.get("page") === "project") {
+if (urlParams.get("page") === "project") {
   if (loadingScreen) loadingScreen.style.display = "none";
   isStarted = true;
   isLoaded = true;
