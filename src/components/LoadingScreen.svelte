@@ -1,5 +1,5 @@
 <script>
-  import { siteConfig } from "../data.js";
+  import { siteConfig } from "../data/site.js";
 
   let {
     progress = 0,

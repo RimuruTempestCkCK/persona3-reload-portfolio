@@ -1,5 +1,6 @@
 <script>
-  import { siteConfig, hudText, projectsPageData } from "../data.js";
+  import { siteConfig, hudText } from "../data/site.js";
+  import { projectsPageData } from "../data/projects.js";
   import GeometricHeader from "./GeometricHeader.svelte";
   import { playNavSFX } from "../lib/audio.js";
 

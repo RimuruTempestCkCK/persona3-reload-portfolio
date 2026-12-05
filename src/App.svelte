@@ -1,12 +1,10 @@
 <script>
   import { onMount } from "svelte";
-  import {
-    siteConfig,
-    mainMenuData,
-    projectsPageData,
-    skillsPageData,
-    contactPageData
-  } from "./data.js";
+  import { siteConfig } from "./data/site.js";
+  import { mainMenuData } from "./data/menu.js";
+  import { projectsPageData } from "./data/projects.js";
+  import { skillsPageData } from "./data/skills.js";
+  import { contactPageData } from "./data/contact.js";
   import {
     getAudioContext,
     loadAudioBuffers,

@@ -1,5 +1,6 @@
 <script>
-  import { hudText, contactPageData } from "../data.js";
+  import { hudText } from "../data/site.js";
+  import { contactPageData } from "../data/contact.js";
 
   let {
     pageEl = $bindable(null),

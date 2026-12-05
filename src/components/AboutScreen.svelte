@@ -1,5 +1,6 @@
 <script>
-  import { siteConfig, hudText, aboutPageData } from "../data.js";
+  import { siteConfig, hudText } from "../data/site.js";
+  import { aboutPageData } from "../data/about.js";
   import GeometricHeader from "./GeometricHeader.svelte";
 
   let {

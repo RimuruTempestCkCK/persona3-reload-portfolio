@@ -1,5 +1,6 @@
 <script>
-  import { siteConfig, hudText, mainMenuData } from "../data.js";
+  import { siteConfig, hudText } from "../data/site.js";
+  import { mainMenuData } from "../data/menu.js";
 
   const SELECTOR_PATH =
     "M 24.853754, 93.31573 135.14625, 49.684266 114.14751, 97.331142 Z";
