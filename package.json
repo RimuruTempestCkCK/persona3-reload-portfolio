@@ -1,0 +1,28 @@
+{
+  "name": "persona3-reload-portfolio",
+  "version": "1.0.0",
+  "description": "This website is inspired by P3R.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RimuruTempestCkCK/persona3-reload-portfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/RimuruTempestCkCK/persona3-reload-portfolio/issues"
+  },
+  "homepage": "https://github.com/RimuruTempestCkCK/persona3-reload-portfolio#readme",
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "svelte": "^5.60.2",
+    "vite": "^8.4.1"
+  }
+}

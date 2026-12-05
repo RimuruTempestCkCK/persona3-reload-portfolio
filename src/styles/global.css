@@ -1,63 +1,7 @@
 /* ==========================================================================
-   PERSONA 3 RELOAD - PAUSE MENU & PORTFOLIO
-   Pure Vanilla HTML5 / CSS3 / ES6
+   PERSONA 3 RELOAD - PAUSE MENU & PORTFOLIO (Svelte Edition)
    ========================================================================== */
 
-
-/* --------------------------------------------------------------------------
-   Font Declarations
-   -------------------------------------------------------------------------- */
-@font-face {
-  font-family: "Rodin Pro";
-  src: url("../fonts/Rodin Pro EB.otf") format("opentype");
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Rodin Pro Medium";
-  src: url("../fonts/Rodin Pro DB.otf") format("opentype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Rodin Pro Bold";
-  src: url("../fonts/Rodin Pro UB.otf") format("opentype");
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "NewRodin Pro";
-  src: url("../fonts/NewRodin Pro DB.otf") format("opentype");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "NewRodin Pro UB";
-  src: url("../fonts/NewRodin Pro UB.otf") format("opentype");
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Skip Std B";
-  src: url("../fonts/Skip Std B.otf") format("opentype");
-  font-weight: bold;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* --------------------------------------------------------------------------
-   Design Tokens & CSS Variables
-   -------------------------------------------------------------------------- */
 :root {
   --color-fg: #ffffff;
   --color-bg: #015fcc;
@@ -79,23 +23,8 @@
   --font-skip: "Skip Std B", sans-serif;
   --font-poppins: "Poppins", sans-serif;
 
-  --text-shadow-under: 0 1px 6px rgba(0, 0, 0, 0.5), 0 -1px 6px rgba(0, 0, 0, 0.5),
-    1px 0 6px rgba(0, 0, 0, 0.5), -1px 0 6px rgba(0, 0, 0, 0.5);
-  --shadow-under: 0 1px 6px rgba(0, 0, 0, 0.5), 0 -1px 6px rgba(0, 0, 0, 0.5),
-    1px 0 6px rgba(0, 0, 0, 0.5), -1px 0 6px rgba(0, 0, 0, 0.5);
-  --text-shadow-border:
-    0 2px 0 var(--color-border),
-    0 -2px 0 var(--color-border),
-    2px 0 0 var(--color-border),
-    -2px 0 0 var(--color-border),
-    -2px -2px 0 var(--color-border),
-    2px -2px 0 var(--color-border),
-    2px 2px 0 var(--color-border),
-    -2px 2px 0 var(--color-border),
-    0 1px 6px rgba(0, 0, 0, 0.5),
-    0 -1px 6px rgba(0, 0, 0, 0.5),
-    1px 0 6px rgba(0, 0, 0, 0.5),
-    -1px 0 6px rgba(0, 0, 0, 0.5);
+  --mail-skew: -12.5deg;
+  --mail-rot: -1.6deg;
 }
 
 /* --------------------------------------------------------------------------
@@ -118,16 +47,24 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Disable main menu interaction when project S.Link screen is active */
+/* Disable main menu interaction when sub-screen is active */
 body.project-screen-active #menu-column,
 body.project-screen-active .hud-controls,
-body.project-screen-active .controls-guide,
-body.project-screen-active .side-number {
+body.project-screen-active .side-number,
+body.skill-screen-active #menu-column,
+body.skill-screen-active .hud-controls,
+body.skill-screen-active .side-number,
+body.about-screen-active #menu-column,
+body.about-screen-active .hud-controls,
+body.about-screen-active .side-number,
+body.contact-screen-active #menu-column,
+body.contact-screen-active .hud-controls,
+body.contact-screen-active .side-number {
   pointer-events: none !important;
 }
 
 /* --------------------------------------------------------------------------
-   Main Screen Container
+   Main Screen Container & Background Video
    -------------------------------------------------------------------------- */
 .p3r-main {
   position: relative;
@@ -137,13 +74,6 @@ body.project-screen-active .side-number {
   background-color: #001233;
 }
 
-/* --------------------------------------------------------------------------
-   Background Video (Intro & Seamless Looping)
-   Adapted for laptop screens:
-   - Anchored to bottom-left so Makoto and water surface never get cropped
-   - If aspect ratio doesn't fit vertically, crop strictly occurs at the TOP
-   - If aspect ratio fits, 100% of the video is displayed uncropped
-   -------------------------------------------------------------------------- */
 .background-video {
   position: fixed;
   bottom: 0;
@@ -181,7 +111,7 @@ body.project-screen-active .side-number {
 }
 
 /* --------------------------------------------------------------------------
-   Persona 3 Reload - Bright Sea Blue Loading Screen
+   Loading Screen
    -------------------------------------------------------------------------- */
 .p3r-loading-screen {
   position: fixed;
@@ -205,12 +135,11 @@ body.project-screen-active .side-number {
   pointer-events: none;
 }
 
-/* Background grid & ambient caustics lines */
 .p3r-loading-screen::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: 
+  background-image:
     linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
   background-size: 40px 40px;
@@ -218,9 +147,6 @@ body.project-screen-active .side-number {
   z-index: 0;
 }
 
-
-
-/* Bottom Loading HUD Cluster */
 .loading-hud-bottom {
   position: relative;
   z-index: 2;
@@ -267,7 +193,6 @@ body.project-screen-active .side-number {
   50% { opacity: 1; color: #ffffff; }
 }
 
-/* Slanted Atlus Progress Bar */
 .loading-bar-wrap {
   display: flex;
   align-items: center;
@@ -319,7 +244,7 @@ body.project-screen-active .side-number {
 }
 
 /* --------------------------------------------------------------------------
-   Menu Column & Profile Header Layout (Shifted to the side)
+   Menu Column & Profile Header Layout
    -------------------------------------------------------------------------- */
 .menu-column {
   position: absolute;
@@ -336,33 +261,23 @@ body.project-screen-active .side-number {
 }
 
 @media (min-width: 1800px) {
-  .menu-column {
-    left: 52rem;
-  }
+  .menu-column { left: 52rem; }
 }
 
 @media (max-width: 1500px) {
-  .menu-column {
-    left: 38rem;
-  }
+  .menu-column { left: 38rem; }
 }
 
 @media (max-width: 1350px) {
-  .menu-column {
-    left: 31rem;
-  }
+  .menu-column { left: 31rem; }
 }
 
 @media (max-width: 1100px) {
-  .menu-column {
-    left: 22rem;
-  }
+  .menu-column { left: 22rem; }
 }
 
 @media (max-width: 900px) {
-  .menu-column {
-    left: 8rem;
-  }
+  .menu-column { left: 8rem; }
 }
 
 @media (max-height: 860px) {
@@ -379,10 +294,6 @@ body.project-screen-active .side-number {
   }
 }
 
-/* --------------------------------------------------------------------------
-   Persona 3 Reload - Profile Name Header ("FIRDINAL JULIANDRE")
-   Non-interactive decorative player banner above the menu
-   -------------------------------------------------------------------------- */
 .menu-profile-header {
   position: fixed;
   top: 3.8vh;
@@ -407,7 +318,7 @@ body.project-screen-active .side-number {
   color: #ffffff;
   text-transform: uppercase;
   line-height: 1;
-  text-shadow: 
+  text-shadow:
     0 3px 18px rgba(0, 0, 0, 0.8),
     0 0 25px rgba(22, 207, 251, 0.75),
     0 0 50px rgba(0, 153, 255, 0.5);
@@ -422,9 +333,6 @@ body.project-screen-active .side-number {
   border-radius: 2px;
 }
 
-/* --------------------------------------------------------------------------
-   Options List Layout (Tighter Spacing & Entrance Animation)
-   -------------------------------------------------------------------------- */
 .options-list {
   display: flex;
   flex-direction: column;
@@ -433,10 +341,9 @@ body.project-screen-active .side-number {
   z-index: 20;
 }
 
-/* Stacking overlap between SVG items (closer together) */
 .option-item {
   position: relative;
-  margin-top: -7.7rem; /* Closer vertical spacing */
+  margin-top: -7.7rem;
   pointer-events: none;
   opacity: 0;
   transform: translateX(110px) skewX(-8deg);
@@ -467,9 +374,6 @@ body.project-screen-active .side-number {
   z-index: 10;
 }
 
-/* --------------------------------------------------------------------------
-   Entrance Animation on Menu Column (Cascading Stagger)
-   -------------------------------------------------------------------------- */
 .menu-profile-header.menu-entered,
 .menu-column.menu-entered .menu-profile-header {
   animation: p3rMenuEntrance 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
@@ -515,9 +419,6 @@ body.project-screen-active .side-number {
   overflow: visible;
 }
 
-/* --------------------------------------------------------------------------
-   SVG Option Item Text & Shapes Styling
-   -------------------------------------------------------------------------- */
 .option-text {
   font-family: var(--font-rodin);
   font-size: 4.8rem;
@@ -528,82 +429,45 @@ body.project-screen-active .side-number {
   transition: transform 0.12s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-/* Cyan button colors when deselected */
-.fill-button-1 {
-  fill: var(--color-button-1);
-}
-.fill-button-2 {
-  fill: var(--color-button-2);
-}
-.fill-button-3 {
-  fill: var(--color-button-3);
-}
+.fill-button-1 { fill: var(--color-button-1); }
+.fill-button-2 { fill: var(--color-button-2); }
+.fill-button-3 { fill: var(--color-button-3); }
+.fill-pink { fill: var(--color-pink); }
+.fill-red { fill: var(--color-red); }
+.fill-fg { fill: var(--color-fg); }
 
-.fill-pink {
-  fill: var(--color-pink);
-}
-
-.fill-red {
-  fill: var(--color-red);
-}
-
-.fill-fg {
-  fill: var(--color-fg);
-}
-
-/* Visibility toggles for selection */
-.option-item .selector-group {
-  display: none;
-}
-
+.option-item .selector-group,
 .option-item .masked-red-group {
   display: none;
 }
 
-.option-item.selected .selector-group {
-  display: block;
-}
-
+.option-item.selected .selector-group,
 .option-item.selected .masked-red-group {
   display: block;
 }
 
-/* Bounce animation on select */
 .option-item.selected .option-text {
   animation: p3TextBounce 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.3) forwards;
 }
 
 @keyframes p3TextBounce {
-  0% {
-    transform: scale(1);
-  }
-  60% {
-    transform: scale(1.22);
-  }
-  100% {
-    transform: scale(1.15);
-  }
+  0% { transform: scale(1); }
+  60% { transform: scale(1.22); }
+  100% { transform: scale(1.15); }
 }
 
-/* Persona 3 Pulse on Pink Selector background */
 .pulse-anim {
   animation: p3SelectorPulse 0.9s infinite ease-in-out;
 }
 
 @keyframes p3SelectorPulse {
-  0%, 75% {
-    transform: scale(1);
-  }
-  85% {
-    transform: scale(1.06);
-  }
-  92%, 100% {
-    transform: scale(1);
-  }
+  0%, 75% { transform: scale(1); }
+  85% { transform: scale(1.06); }
+  92%, 100% { transform: scale(1); }
 }
 
 /* --------------------------------------------------------------------------
-   Side Watermark Number (e.g., 01 - 09)
+   Side Watermark Number & Bottom-Right HUD
    -------------------------------------------------------------------------- */
 .side-number {
   position: absolute;
@@ -622,9 +486,6 @@ body.project-screen-active .side-number {
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-/* --------------------------------------------------------------------------
-   Bottom-Right Command & Controls HUD
-   -------------------------------------------------------------------------- */
 .hud-controls {
   position: absolute;
   bottom: 1.5rem;
@@ -669,6 +530,10 @@ body.project-screen-active .side-number {
   text-transform: uppercase;
 }
 
+.control-key svg {
+  display: block;
+}
+
 .control-text {
   text-shadow:
     0 1px 0 var(--color-border),
@@ -688,170 +553,8 @@ body.project-screen-active .side-number {
   color: var(--color-fg);
 }
 
-/* --------------------------------------------------------------------------
-   Portfolio Modal (Persona 3 Glassmorphism HUD Style)
-   -------------------------------------------------------------------------- */
-.portfolio-modal {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(3, 20, 70, 0.88);
-  backdrop-filter: blur(6px);
-  z-index: 300;
-  display: none;
-  justify-content: center;
-  align-items: center;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.portfolio-modal.active {
-  display: flex;
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.portfolio-modal.circle-transitioning {
-  display: flex !important;
-  opacity: 1 !important;
-  pointer-events: none !important;
-  will-change: clip-path;
-}
-
-.modal-card {
-  width: 58rem;
-  max-width: 90vw;
-  max-height: 85vh;
-  background: linear-gradient(135deg, rgba(1, 95, 204, 0.95), rgba(3, 31, 100, 0.98));
-  border: 3px solid var(--color-fg);
-  outline: 4px solid var(--color-border);
-  border-radius: 0.75rem;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(22, 207, 251, 0.3);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  transform: scale(0.9) translateY(20px);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.portfolio-modal.active .modal-card {
-  transform: scale(1) translateY(0);
-}
-
-.modal-header {
-  background-color: #ffffff;
-  color: var(--color-bg-dark);
-  padding: 1.25rem 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 3px solid var(--color-red);
-}
-
-.modal-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.modal-tag {
-  background-color: var(--color-red);
-  color: #ffffff;
-  font-family: var(--font-skip);
-  font-size: 1rem;
-  padding: 0.2rem 0.6rem;
-  border-radius: 0.25rem;
-  font-style: normal;
-  letter-spacing: 0.05em;
-}
-
-.modal-title {
-  font-size: 2.25rem;
-  font-family: var(--font-rodin);
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: -0.05em;
-  color: var(--color-bg-dark);
-}
-
-.modal-close-btn {
-  background: transparent;
-  border: 2px solid var(--color-bg-dark);
-  border-radius: 9999px;
-  width: 2.5rem;
-  height: 2.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  font-family: var(--font-rodin);
-  font-size: 1.25rem;
-  font-weight: 900;
-  color: var(--color-bg-dark);
-  transition: all 0.15s ease;
-}
-
-.modal-close-btn:hover {
-  background-color: var(--color-red);
-  color: #ffffff;
-  border-color: var(--color-red);
-}
-
-.modal-body {
-  padding: 2.5rem;
-  overflow-y: auto;
-  font-family: var(--font-new-rodin);
-  color: #ffffff;
-  line-height: 1.6;
-}
-
-.modal-content-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.5rem;
-  margin-top: 1.5rem;
-}
-
-.modal-info-card {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(22, 207, 251, 0.4);
-  border-left: 5px solid var(--color-button-1);
-  padding: 1.25rem;
-  border-radius: 0.375rem;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.modal-info-card:hover {
-  transform: translateY(-3px);
-  border-left-color: var(--color-pink);
-  background: rgba(255, 255, 255, 0.12);
-}
-
-.info-card-title {
-  font-family: var(--font-skip);
-  font-size: 1.25rem;
-  color: var(--color-button-2);
-  margin-bottom: 0.5rem;
-  font-weight: bold;
-}
-
-.info-card-desc {
-  font-size: 1rem;
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.modal-footer {
-  padding: 1rem 2rem;
-  background: rgba(0, 0, 0, 0.3);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  display: flex;
-  justify-content: flex-end;
-  gap: 1.5rem;
-  align-items: center;
-}
-
 /* ==========================================================================
-   PERSONA 3 RELOAD - SOCIAL LINK PROJECT SCREEN
-   Exact 1:1 Layout recreation matching ATLUS S.Link List screen
+   SHARED SUBPAGE SHELL & GEOMETRIC HEADER
    ========================================================================== */
 .p3r-slink-screen {
   position: fixed;
@@ -878,7 +581,6 @@ body.project-screen-active .side-number {
   will-change: clip-path;
 }
 
-/* Project Screen Animated Video Background (Makoto Wallpaper) */
 .slink-video-container {
   position: absolute;
   inset: 0;
@@ -903,19 +605,9 @@ body.project-screen-active .side-number {
   position: absolute;
   inset: 0;
   background: linear-gradient(90deg, rgba(0, 15, 40, 0.18) 0%, rgba(0, 15, 40, 0.04) 50%, rgba(0, 10, 30, 0.12) 100%);
-  backdrop-filter: none;
   pointer-events: none;
 }
 
-/* --------------------------------------------------------------------------
-   Clean Wavy Circle Page Transition
-   Pure GPU-accelerated clipPath wavy ripple reveal from menu text
-   -------------------------------------------------------------------------- */
-.wavy-transition-portal {
-  display: none !important;
-}
-
-/* Main Viewport Layer */
 .slink-viewport {
   position: relative;
   z-index: 2;
@@ -927,12 +619,6 @@ body.project-screen-active .side-number {
   pointer-events: none;
 }
 
-/* Top-Left Dark Corner Wedge (Removed to match reference image) */
-.slink-top-left-wedge {
-  display: none !important;
-}
-
-/* Left Column: PROJECT Header + Cards Stack */
 .slink-left-column {
   position: relative;
   pointer-events: auto;
@@ -943,17 +629,16 @@ body.project-screen-active .side-number {
   z-index: 10;
 }
 
-/* Profile Sub-header above PROJECT (Matching Atlus P3R Screenshot) */
 .slink-profile-header {
-  margin-left: 5.0vw;
+  margin-left: 5vw;
   margin-top: 2.8vh;
-  margin-bottom: 3.2vh; /* Generous breathing room between name and PROJECT */
+  margin-bottom: 3.2vh;
   user-select: none;
   pointer-events: none;
 }
 
 .slink-profile-name {
-  font-family: var(--font-rodin), var(--font-expressway), sans-serif;
+  font-family: var(--font-rodin), sans-serif;
   font-size: clamp(0.95rem, 1.1vw, 1.25rem);
   font-weight: 700;
   font-style: italic;
@@ -963,13 +648,10 @@ body.project-screen-active .side-number {
 }
 
 #skill-page .slink-profile-name {
-  color: #2a313d; /* Hitam muda / soft dark charcoal per user request */
+  color: #2a313d;
   text-shadow: 0 1px 1px rgba(255, 255, 255, 0.35);
 }
 
-/* ==========================================================================
-   Persona 3 Reload Shattered Geometric Header (Full-Bleed to Screen Left Edge)
-   ========================================================================== */
 .p3r-geometric-header {
   position: relative;
   width: clamp(620px, 45vw, 820px);
@@ -986,7 +668,6 @@ body.project-screen-active .side-number {
   user-select: none;
 }
 
-/* Page Open Entrance Animation */
 .p3r-geometric-header.animating,
 .p3r-slink-screen.circle-transitioning .p3r-geometric-header,
 .p3r-slink-screen.active .p3r-geometric-header {
@@ -1008,27 +689,18 @@ body.project-screen-active .side-number {
   }
 }
 
-/* Solid Light-Blue Hard Shadow Band Behind PROJECT Banner */
 .p3r-shard-back-band {
   position: absolute;
   left: -106px;
   top: -8px;
   width: calc(100% + 120px);
   height: 100%;
-  background: #16cffb; /* Solid Light Blue (Persona 3 Reload Cyan) */
+  background: #16cffb;
   clip-path: polygon(0 0, 50% 10%, 53% 0%, 100% 0%, calc(100% - 48px) 100%, 0 100%);
   z-index: 1;
   pointer-events: none;
 }
 
-/* Secondary decorative shards hidden to preserve pure solid light-blue shadow */
-.p3r-shard-cyan-peak,
-.p3r-shard-right-cyan,
-.p3r-shard-float {
-  display: none !important;
-}
-
-/* Main Dark Midnight Blue Razor-Cut Banner (Extending all the way from screen left edge!) */
 .p3r-header-slash-main {
   position: absolute;
   left: -120px;
@@ -1041,13 +713,12 @@ body.project-screen-active .side-number {
   box-shadow: 0 6px 28px rgba(0, 5, 18, 0.85);
 }
 
-/* Bold Crisp Pure White Persona 3 Reload Title - Matching Menu Utama Font & Slant */
 .p3r-banner-title {
   position: relative;
   z-index: 3;
-  margin-left: 5.0vw;
+  margin-left: 5vw;
   font-family: var(--font-rodin), sans-serif;
-  font-size: clamp(4.0rem, 4.8vw, 5.2rem);
+  font-size: clamp(4rem, 4.8vw, 5.2rem);
   font-style: italic;
   font-weight: 900;
   color: #ffffff;
@@ -1060,13 +731,44 @@ body.project-screen-active .side-number {
   padding-top: 10px;
 }
 
+.slink-bottom-hud {
+  position: absolute;
+  right: 2.5rem;
+  bottom: 2rem;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  z-index: 25;
+}
+
+.slink-hud-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  padding: 0;
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: normal;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: transform 0.15s ease;
+}
+
+.slink-hud-btn:hover {
+  transform: scale(1.08);
+}
+
 /* ==========================================================================
-   Cards Stack (Collinear Parallel Slanted Layout: -22deg matching Screenshot)
+   PROJECT (S.Link Cards Stack)
    ========================================================================== */
 .slink-cards-container {
-  margin-left: 5.0vw;
+  margin-left: 5vw;
   --slink-skew: -22deg;
-  --card-height: clamp(70px, 9.0vh, 84px);
+  --card-height: clamp(70px, 9vh, 84px);
   --card-gap: clamp(10px, 1.4vh, 15px);
   display: flex;
   flex-direction: column;
@@ -1075,11 +777,9 @@ body.project-screen-active .side-number {
   position: relative;
 }
 
-/* All cards share the EXACT SAME uniform slant (-22deg) with subtle staircase offset */
 .slink-card {
   --card-skew: -22deg;
   --card-unskew: 22deg;
-  --card-offset-x: 0px;
   width: clamp(580px, 51.5vw, 760px);
   height: var(--card-height);
   transform: skewX(var(--card-skew)) translateX(0px);
@@ -1094,16 +794,14 @@ body.project-screen-active .side-number {
   padding: 0;
   user-select: none;
   text-align: left;
-
-  /* Staggered non-simultaneous entrance animation */
   animation: slinkCardSlideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.slink-card:nth-child(1) { --card-delay: 0ms;   animation-delay: calc(var(--card-delay) + 90ms); }
-.slink-card:nth-child(2) { --card-delay: 50ms;  animation-delay: calc(var(--card-delay) + 90ms); }
-.slink-card:nth-child(3) { --card-delay: 100ms; animation-delay: calc(var(--card-delay) + 90ms); }
-.slink-card:nth-child(4) { --card-delay: 150ms; animation-delay: calc(var(--card-delay) + 90ms); }
-.slink-card:nth-child(5) { --card-delay: 200ms; animation-delay: calc(var(--card-delay) + 90ms); }
+.slink-card:nth-child(1) { animation-delay: 90ms; }
+.slink-card:nth-child(2) { animation-delay: 140ms; }
+.slink-card:nth-child(3) { animation-delay: 190ms; }
+.slink-card:nth-child(4) { animation-delay: 240ms; }
+.slink-card:nth-child(5) { animation-delay: 290ms; }
 
 @keyframes slinkCardSlideIn {
   0% {
@@ -1132,7 +830,6 @@ body.project-screen-active .side-number {
   filter: drop-shadow(0 6px 24px rgba(0, 160, 255, 0.45));
 }
 
-/* Unified Flex Row */
 .card-unified-row {
   display: flex;
   flex-direction: row;
@@ -1141,9 +838,8 @@ body.project-screen-active .side-number {
   position: relative;
 }
 
-/* Sharp Solid Box for Roman Numeral */
 .card-numeral-box {
-  width: clamp(66px, 5.0vw, 82px);
+  width: clamp(66px, 5vw, 82px);
   height: 100%;
   display: flex;
   align-items: center;
@@ -1170,7 +866,6 @@ body.project-screen-active .side-number {
   letter-spacing: -0.02em;
 }
 
-/* Unified Main Body: Title & Caption */
 .card-main-body {
   flex: 1;
   height: 100%;
@@ -1196,7 +891,6 @@ body.project-screen-active .side-number {
   box-shadow: 0 4px 18px rgba(0, 20, 60, 0.25) !important;
 }
 
-/* Project Title Text - Now using Skip Std B as requested */
 .card-title-text {
   font-family: var(--font-skip), sans-serif;
   font-weight: bold;
@@ -1218,12 +912,11 @@ body.project-screen-active .side-number {
   text-shadow: none !important;
 }
 
-/* Subtitle / Caption Text */
 .card-subtitle-text {
   font-family: var(--font-rodin-medium), var(--font-new-rodin), sans-serif;
   font-weight: 600;
   font-style: italic;
-  font-size: clamp(0.9rem, 1.0vw, 1.12rem);
+  font-size: clamp(0.9rem, 1vw, 1.12rem);
   line-height: 1.2;
   transform: skewX(var(--card-unskew));
   letter-spacing: 0.02em;
@@ -1239,7 +932,6 @@ body.project-screen-active .side-number {
   color: #244b79 !important;
 }
 
-/* Red Accent Stripe on Right when Active */
 .card-red-accent {
   display: none;
   position: absolute;
@@ -1256,48 +948,6 @@ body.project-screen-active .side-number {
   display: block;
 }
 
-/* Bottom-Left Corner White Accent Wedge (Removed to match screenshot) */
-.slink-corner-triangle {
-  display: none !important;
-}
-
-/* Bottom Right HUD: Controls matching Menu Utama */
-.slink-bottom-hud {
-  position: absolute;
-  right: 2.5rem;
-  bottom: 2rem;
-  pointer-events: auto;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  z-index: 25;
-}
-
-.slink-hud-btn {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  outline: none;
-  padding: 0;
-  margin: 0;
-  font-family: inherit;
-  font-size: inherit;
-  line-height: normal;
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  transition: transform 0.15s ease;
-}
-
-.control-key svg {
-  display: block;
-}
-
-.slink-hud-btn:hover {
-  transform: scale(1.08);
-}
-
-/* Responsive Scaling for Smaller Heights */
 @media (max-height: 720px) {
   .slink-viewport {
     padding: 3.5vh 0 2.5vh 4.5vw;
@@ -1318,23 +968,249 @@ body.project-screen-active .side-number {
 }
 
 /* ==========================================================================
-   PERSONA 3 RELOAD - SKILLS STATS PAGE
-   Adapted from porto-persona5 Stats Skill concept with authentic P3R aesthetic
+   PROJECT DETAIL SCREEN
    ========================================================================== */
-/* .p3r-skill-screen inherits base layout from .p3r-slink-screen */
-
-body.skill-screen-active .menu-options-container,
-body.skill-screen-active .clock-hud,
-body.skill-screen-active .character-viewport,
-body.about-screen-active .menu-options-container,
-body.about-screen-active .clock-hud,
-body.about-screen-active .character-viewport {
-  opacity: 0 !important;
-  pointer-events: none !important;
+.p3r-detail-screen {
+  z-index: 250;
+  background: #000c1e;
 }
 
-/* .p3r-skill-viewport aligns with .slink-viewport */
+.p3r-detail-screen.active {
+  display: block;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
 
+.p3r-detail-screen.circle-transitioning {
+  display: block !important;
+  overflow: hidden;
+}
+
+.p3r-detail-overlay {
+  background: rgba(0, 10, 28, 0.75);
+}
+
+.detail-container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 4.5vh 5vw 4vh 5vw;
+  box-sizing: border-box;
+  pointer-events: auto;
+}
+
+.detail-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  margin-bottom: 2.5rem;
+}
+
+.detail-left-header {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-profile-name {
+  font-family: var(--font-rodin), sans-serif;
+  font-size: clamp(0.95rem, 1.1vw, 1.25rem);
+  font-weight: 700;
+  font-style: italic;
+  color: #7de6fd;
+  letter-spacing: 0.22em;
+  margin-bottom: 1.5rem;
+}
+
+.detail-main-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3.5rem;
+  align-items: start;
+  margin-bottom: 3rem;
+}
+
+.detail-card {
+  background: rgba(3, 22, 60, 0.88);
+  border: 2px solid rgba(22, 207, 251, 0.45);
+  border-left: 6px solid #16cffb;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(22, 207, 251, 0.15);
+  padding: 2.2rem 2.6rem;
+  position: relative;
+  clip-path: polygon(0 0, 100% 0, 97% 100%, 0% 100%);
+  transform: skewX(-2deg);
+  transition: border-color 0.3s ease;
+  user-select: text;
+}
+
+.detail-card > * {
+  transform: skewX(2deg);
+}
+
+.detail-meta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #e60026;
+  color: #ffffff;
+  padding: 0.25rem 0.85rem;
+  font-family: var(--font-rodin), sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 1.2rem;
+  text-transform: uppercase;
+}
+
+.detail-project-title {
+  font-family: var(--font-rodin), sans-serif;
+  font-size: clamp(2.2rem, 3.2vw, 3.5rem);
+  font-weight: 900;
+  font-style: italic;
+  color: #ffffff;
+  line-height: 1.1;
+  margin: 0 0 0.8rem 0;
+  text-shadow: 0 0 20px rgba(22, 207, 251, 0.4);
+}
+
+.detail-project-tagline {
+  font-family: var(--font-new-rodin), sans-serif;
+  font-size: 1.15rem;
+  color: #7de6fd;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.8rem;
+}
+
+.detail-divider {
+  height: 2px;
+  background: linear-gradient(90deg, #16cffb, rgba(22, 207, 251, 0.1));
+  margin-bottom: 1.8rem;
+}
+
+.detail-text-block {
+  font-family: var(--font-new-rodin), sans-serif;
+  color: #d8eaff;
+  font-size: 1rem;
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+}
+
+.detail-text-block strong {
+  color: #ffffff;
+}
+
+.detail-side-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.detail-info-box {
+  background: rgba(3, 16, 45, 0.85);
+  border: 1px solid rgba(22, 207, 251, 0.3);
+  padding: 1.6rem 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+
+.detail-info-heading {
+  font-family: var(--font-rodin), sans-serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: #16cffb;
+  letter-spacing: 0.15em;
+  margin: 0 0 1rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.detail-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.detail-tag {
+  background: rgba(22, 207, 251, 0.12);
+  border: 1px solid rgba(22, 207, 251, 0.4);
+  color: #ffffff;
+  padding: 0.35rem 0.8rem;
+  font-family: var(--font-new-rodin), sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.detail-specs-list {
+  font-family: var(--font-new-rodin), sans-serif;
+  font-size: 0.9rem;
+  color: #b4d8f5;
+  line-height: 1.8;
+}
+
+.detail-status-val {
+  color: #16cffb;
+}
+
+.detail-actions-row {
+  display: flex;
+  gap: 1.2rem;
+  margin-top: 1rem;
+}
+
+.p3r-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: #16cffb;
+  color: #000c1e;
+  padding: 0.85rem 1.8rem;
+  font-family: var(--font-rodin), sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 1.05rem;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.2, 1, 0.3, 1);
+  box-shadow: 0 0 20px rgba(22, 207, 251, 0.35);
+}
+
+.p3r-btn-primary:hover {
+  background: #ffffff;
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.6);
+  transform: translateY(-2px);
+}
+
+.detail-bottom-hud {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+  padding-top: 1rem;
+}
+
+.detail-numeral {
+  font-family: var(--font-rodin), sans-serif;
+  font-size: 5rem;
+  font-weight: 900;
+  font-style: italic;
+  color: rgba(22, 207, 251, 0.2);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   SKILLS STATS PAGE
+   ========================================================================== */
 .p3r-skill-left-column {
   display: flex;
   flex-direction: column;
@@ -1343,9 +1219,8 @@ body.about-screen-active .character-viewport {
   pointer-events: auto;
 }
 
-/* Category Filter Tabs (P3R Slanted Aesthetic) */
 .p3r-skill-tabs {
-  margin-left: 5.0vw;
+  margin-left: 5vw;
   display: flex;
   gap: 12px;
   margin-bottom: 22px;
@@ -1418,9 +1293,8 @@ body.about-screen-active .character-viewport {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
 }
 
-/* Skills Stats Container (Single Category Focused Layout) */
 .p3r-skills-container {
-  margin-left: 5.0vw;
+  margin-left: 5vw;
   width: min(88vw, 1100px);
   max-height: calc(100vh - 270px);
   overflow-y: auto;
@@ -1432,19 +1306,14 @@ body.about-screen-active .character-viewport {
   pointer-events: auto;
 }
 
-.p3r-skills-container::-webkit-scrollbar {
-  width: 6px;
-}
-.p3r-skills-container::-webkit-scrollbar-track {
-  background: rgba(2, 11, 24, 0.6);
-}
+.p3r-skills-container::-webkit-scrollbar { width: 6px; }
+.p3r-skills-container::-webkit-scrollbar-track { background: rgba(2, 11, 24, 0.6); }
 .p3r-skills-container::-webkit-scrollbar-thumb {
   background: #16cffb;
   border-radius: 3px;
   box-shadow: 0 0 6px rgba(22, 207, 251, 0.8);
 }
 
-/* Skill Group Section */
 .p3r-skill-group {
   display: flex;
   flex-direction: column;
@@ -1456,19 +1325,6 @@ body.about-screen-active .character-viewport {
   gap: 12px;
   margin-bottom: 14px;
   user-select: none;
-}
-
-.p3r-group-badge {
-  background: #16cffb;
-  color: #020914;
-  font-family: var(--font-new-rodin-ub), sans-serif;
-  font-style: italic;
-  font-weight: 900;
-  font-size: 0.9rem;
-  padding: 3px 8px;
-  transform: skewX(-14deg);
-  display: inline-block;
-  letter-spacing: 0.05em;
 }
 
 .p3r-group-title {
@@ -1495,7 +1351,6 @@ body.about-screen-active .character-viewport {
   gap: 12px;
 }
 
-/* Individual Stat Skill Row (Staggered Animation Entrance) */
 .p3r-stat-row {
   display: flex;
   align-items: center;
@@ -1538,7 +1393,7 @@ body.about-screen-active .character-viewport {
 .p3r-stat-name-col {
   width: clamp(280px, 24vw, 410px);
   flex-shrink: 0;
-  transform: skewX(14deg); /* Unskew text for crisp readability */
+  transform: skewX(14deg);
   overflow: hidden;
 }
 
@@ -1556,7 +1411,6 @@ body.about-screen-active .character-viewport {
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.95);
 }
 
-/* Slanted Brilliant White Progress Bar (Indikator Putih Solid - Tanpa Glowing) */
 .p3r-stat-bar-track {
   flex: 1;
   height: 20px;
@@ -1572,10 +1426,8 @@ body.about-screen-active .character-viewport {
 .p3r-stat-bar-fill {
   position: absolute;
   inset: 0;
-  background: #ffffff; /* Indikator Berwarna Putih Murni Bersih Tanpa Glowing */
+  background: #ffffff;
   background-image: repeating-linear-gradient(90deg, transparent 0 22px, rgba(22, 207, 251, 0.45) 22px 25px);
-  box-shadow: none !important; /* Glowing Dihilangkan Sesuai Permintaan */
-  transition: none !important;
 }
 
 .p3r-stat-bar-tip {
@@ -1585,20 +1437,11 @@ body.about-screen-active .character-viewport {
   bottom: 0;
   width: 5px;
   background: #e60024;
-  box-shadow: none !important; /* Glowing Dihilangkan Sesuai Permintaan */
-}
-
-/* Level Indicator Dihilangkan Sesuai Permintaan */
-.p3r-stat-lv {
-  display: none !important;
 }
 
 /* ==========================================================================
-   PERSONA 3 RELOAD - ABOUT ME PAGE
-   Simple Left-Docked Layout with Photo Frame Placeholder & Developer Bio
+   ABOUT ME PAGE
    ========================================================================== */
-/* .p3r-about-screen & .p3r-about-viewport inherit layout from .p3r-slink-screen & .slink-viewport */
-
 .p3r-about-left-column {
   display: flex;
   flex-direction: column;
@@ -1607,11 +1450,10 @@ body.about-screen-active .character-viewport {
   pointer-events: auto;
 }
 
-/* Left-Docked About Card (Larger, Solid Deep Black, No Transparency, No Blue Line) */
 .p3r-about-card {
   margin-left: 5vw;
   width: min(720px, 56vw);
-  background: #090d14; /* 100% Solid Deep Black - Tanpa Transparansi */
+  background: #090d14;
   border: 1px solid #1c2433;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.96);
   padding: 34px 40px;
@@ -1629,10 +1471,6 @@ body.about-screen-active .character-viewport {
   font-family: var(--font-poppins), sans-serif;
 }
 
-.p3r-about-card::before {
-  display: none; /* Hilangkan segitiga biru di pojok */
-}
-
 .p3r-about-card-inner {
   display: flex;
   flex-direction: column;
@@ -1640,14 +1478,12 @@ body.about-screen-active .character-viewport {
   width: 100%;
 }
 
-/* Top Section: Photo + Identity */
 .p3r-about-top-row {
   display: flex;
   gap: 24px;
   align-items: center;
 }
 
-/* User Profile Photo Box */
 .p3r-photo-box {
   width: 130px;
   height: 130px;
@@ -1669,7 +1505,6 @@ body.about-screen-active .character-viewport {
   display: block;
 }
 
-/* Identity Details */
 .p3r-about-identity {
   display: flex;
   flex-direction: column;
@@ -1687,10 +1522,6 @@ body.about-screen-active .character-viewport {
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
 }
 
-.p3r-about-school {
-  display: none !important; /* Dihilangkan sesuai permintaan user */
-}
-
 .p3r-about-title {
   font-family: var(--font-poppins), sans-serif;
   font-weight: 500;
@@ -1699,12 +1530,6 @@ body.about-screen-active .character-viewport {
   margin-top: 3px;
 }
 
-/* Divider Line Dihilangkan Sesuai Permintaan */
-.p3r-about-line {
-  display: none !important;
-}
-
-/* Bio Text */
 .p3r-about-bio {
   display: flex;
   flex-direction: column;
@@ -1719,23 +1544,12 @@ body.about-screen-active .character-viewport {
   margin: 0;
 }
 
-.p3r-about-p strong {
-  color: #ffffff;
-  font-weight: 600;
-}
-
-.p3r-about-p em {
-  color: #f1f5f9;
-  font-style: italic;
-}
-
-/* Inspiring Quote Box (Solid Charcoal, No Blue Lines) */
 .p3r-about-quote {
   display: flex;
   gap: 16px;
   align-items: flex-start;
-  background: #111722; /* Solid dark charcoal - tanpa transparansi */
-  border-left: 3px solid #334155; /* Soft gray border - tanpa garis biru */
+  background: #111722;
+  border-left: 3px solid #334155;
   padding: 16px 22px;
   border-radius: 0 6px 6px 0;
   margin-top: 4px;
@@ -1743,9 +1557,9 @@ body.about-screen-active .character-viewport {
 
 .p3r-quote-mark {
   font-family: var(--font-poppins), sans-serif;
-  font-size: 2.0rem;
+  font-size: 2rem;
   line-height: 1;
-  color: #94a3b8; /* Muted gray - tanpa biru */
+  color: #94a3b8;
   font-weight: 700;
   flex-shrink: 0;
 }
@@ -1773,7 +1587,6 @@ body.about-screen-active .character-viewport {
   letter-spacing: 0.04em;
 }
 
-/* Responsive adjustment for small screen heights */
 @media (max-height: 720px) {
   .p3r-about-card {
     padding: 16px 22px;
@@ -1784,30 +1597,15 @@ body.about-screen-active .character-viewport {
     width: 85px;
     height: 85px;
   }
-  .p3r-about-card-inner {
-    gap: 10px;
-  }
-  .p3r-about-bio {
-    gap: 8px;
-  }
-  .p3r-about-p {
-    font-size: 0.85rem;
-  }
-  .p3r-quote-text {
-    font-size: 0.82rem;
-  }
+  .p3r-about-card-inner { gap: 10px; }
+  .p3r-about-bio { gap: 8px; }
+  .p3r-about-p { font-size: 0.85rem; }
+  .p3r-quote-text { font-size: 0.82rem; }
 }
 
 /* ==========================================================================
-   PERSONA 3 RELOAD - CONTACT SCREEN (MAIL / Phone UI Style)
+   CONTACT SCREEN (MAIL / Phone UI Style)
    ========================================================================== */
-:root {
-  --mail-skew: -12.5deg;
-  --mail-rot: -1.6deg;
-}
-
-/* .p3r-contact-screen inherits base layout from .p3r-slink-screen */
-
 .p3r-contact-overlay {
   background: radial-gradient(circle at 65% 45%, rgba(2, 12, 30, 0.4) 0%, rgba(1, 6, 16, 0.88) 100%);
 }
@@ -1824,7 +1622,6 @@ body.about-screen-active .character-viewport {
   box-sizing: border-box;
 }
 
-/* Slanted Message Phone Pad Wrapper - Large size matching P3R reference */
 .p3r-mail-phone-wrap {
   position: relative;
   width: clamp(760px, 50vw, 980px);
@@ -1837,7 +1634,6 @@ body.about-screen-active .character-viewport {
   flex-direction: column;
 }
 
-/* SVG Chassis Background: Distinct White Linear Frame & Extended Black Body */
 .p3r-mail-chassis-svg {
   position: absolute;
   top: 0;
@@ -1849,7 +1645,6 @@ body.about-screen-active .character-viewport {
   overflow: visible;
 }
 
-/* Phone Card Contents Area inside the White Linear Frame */
 .p3r-mail-phone-card {
   position: relative;
   z-index: 2;
@@ -1861,7 +1656,6 @@ body.about-screen-active .character-viewport {
   flex-direction: column;
 }
 
-/* Header with prominent MAIL watermark */
 .p3r-mail-header-row {
   position: relative;
   display: flex;
@@ -1877,7 +1671,7 @@ body.about-screen-active .character-viewport {
   font-weight: 900;
   font-style: italic;
   letter-spacing: -0.05em;
-  color: #ffffff; /* Lebih Putih Bersih Sesuai Permintaan */
+  color: #ffffff;
   line-height: 0.9;
   pointer-events: none;
   text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.9), 0 6px 18px rgba(0, 0, 0, 0.95);
@@ -1885,7 +1679,6 @@ body.about-screen-active .character-viewport {
   transform: translateY(4px);
 }
 
-/* List Container for Contact Rows */
 .p3r-mail-list-container {
   display: flex;
   flex-direction: column;
@@ -1895,7 +1688,6 @@ body.about-screen-active .character-viewport {
   margin-top: 4px;
 }
 
-/* Individual Mail Card Row - Taller, Larger like reference */
 .p3r-mail-row {
   display: flex;
   height: clamp(94px, 10.4vh, 110px);
@@ -1909,7 +1701,6 @@ body.about-screen-active .character-viewport {
   position: relative;
 }
 
-/* Slanted Left Icon Block - Wide diagonal cut */
 .p3r-mail-icon-block {
   width: 140px;
   height: 100%;
@@ -1921,32 +1712,14 @@ body.about-screen-active .character-viewport {
   transition: transform 0.2s ease;
 }
 
-.p3r-mail-gmail {
-  background: #ea4335;
-  color: #ffffff;
-}
-
-.p3r-mail-github {
-  background: #24292e;
-  color: #ffffff;
-}
-
-.p3r-mail-tiktok {
-  background: #010101;
-  color: #00f2fe;
-}
-
+.p3r-mail-gmail { background: #ea4335; color: #ffffff; }
+.p3r-mail-github { background: #24292e; color: #ffffff; }
 .p3r-mail-instagram {
   background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
   color: #ffffff;
 }
+.p3r-mail-linkedin { background: #0a66c2; color: #ffffff; }
 
-.p3r-mail-linkedin {
-  background: #0a66c2;
-  color: #ffffff;
-}
-
-/* Right Content Area */
 .p3r-mail-content-block {
   flex: 1;
   display: flex;
@@ -1998,28 +1771,27 @@ body.about-screen-active .character-viewport {
   transition: color 0.18s ease;
 }
 
-/* Hover & Active State - Solid White, Tanpa Glowing Biru */
 .p3r-mail-row:hover,
 .p3r-mail-row.active {
   background: #ffffff !important;
   border-color: #ffffff !important;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5) !important; /* Glowing Biru Dihilangkan Total */
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5) !important;
   transform: translateX(10px);
 }
 
 .p3r-mail-row:hover .p3r-mail-sender-row,
 .p3r-mail-row.active .p3r-mail-sender-row {
-  color: #0c182b !important; /* Teks Hitam Pekat Persona, Bukan Biru Glowing */
+  color: #0c182b !important;
 }
 
 .p3r-mail-row:hover .p3r-mail-env-icon,
 .p3r-mail-row.active .p3r-mail-env-icon {
-  color: #ea4335 !important; /* Ikon Amplop Merah Gmail */
+  color: #ea4335 !important;
 }
 
 .p3r-mail-row:hover .p3r-mail-row-line,
 .p3r-mail-row.active .p3r-mail-row-line {
-  background: rgba(0, 0, 0, 0.18) !important; /* Garis Pemisah Abu Gelap Bersih */
+  background: rgba(0, 0, 0, 0.18) !important;
 }
 
 .p3r-mail-row:hover .p3r-mail-msg-text,
@@ -2028,16 +1800,6 @@ body.about-screen-active .character-viewport {
   font-weight: 900;
 }
 
-/* Vertical Scrollbar Dihilangkan Sesuai Permintaan (Garis Putih Hitam di Samping List) */
-.p3r-mail-scrollbar-track {
-  display: none !important;
-}
-
-.p3r-mail-scrollbar-thumb {
-  display: none !important;
-}
-
-/* Empty Slots Styling (Kosong) */
 .p3r-mail-row-empty {
   opacity: 0.28;
   cursor: default;
@@ -2058,7 +1820,6 @@ body.about-screen-active .character-viewport {
   font-weight: 500 !important;
 }
 
-/* Bottom Left HUD: ESC Close Button moved to Bottom-Left Corner per user request */
 .p3r-contact-bottom-hud {
   position: fixed;
   bottom: 3.5vh;
@@ -2067,7 +1828,6 @@ body.about-screen-active .character-viewport {
   pointer-events: auto;
 }
 
-/* Hide phone pad while circle transition is still expanding */
 .p3r-contact-screen:not(.active) .p3r-mail-phone-wrap,
 .p3r-contact-screen.circle-transitioning .p3r-mail-phone-wrap {
   opacity: 0 !important;
@@ -2075,16 +1835,12 @@ body.about-screen-active .character-viewport {
   pointer-events: none !important;
 }
 
-/* Persona 3 Reload Slide + Rotate Right (Berputar ke Kanan) Entrance Animation
-   Dipercepat sedikit (0.78s) dan dioptimalkan hardware acceleration translate3d tanpa patah-patah */
 @keyframes p3rMailPhoneSlideIn {
   0% {
     opacity: 0;
     transform: translate3d(-300px, 0, 0) skewX(var(--mail-skew)) rotate(-15deg);
   }
-  35% {
-    opacity: 1;
-  }
+  35% { opacity: 1; }
   74% {
     transform: translate3d(12px, 0, 0) skewX(var(--mail-skew)) rotate(0.6deg);
   }
@@ -2108,7 +1864,7 @@ body.about-screen-active .character-viewport {
 }
 
 /* ==========================================================================
-   HIDE / OVERRIDE HOSTING AD / FOOTER (.server-footer-ad)
+   VIGNETTE & HIDE HOSTING AD
    ========================================================================== */
 .server-footer-ad,
 [class*="server-footer-ad"],
@@ -2132,17 +1888,14 @@ div[id*="server-footer-ad"] {
   inset: 0;
   pointer-events: none;
   z-index: 22;
-  background: 
+  background:
     linear-gradient(to right, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.25) 3.5%, transparent 12%, transparent 88%, rgba(0, 0, 0, 0.25) 96.5%, rgba(0, 0, 0, 0.6) 100%),
     linear-gradient(to bottom, rgba(0, 0, 0, 0.35) 0%, transparent 5%, transparent 95%, rgba(0, 0, 0, 0.45) 100%);
 }
 
 /* ==========================================================================
    RESPONSIVE DESIGN (TABLET & MOBILE)
-   Placed at the end to override desktop & max-height rules cleanly without
-   affecting desktop (>= 1024px) layout.
    ========================================================================== */
-
 @media (max-width: 1023px) {
   html, body, .p3r-main, .slink-video-container {
     height: 100vh;
@@ -2157,24 +1910,17 @@ div[id*="server-footer-ad"] {
     object-position: 8% bottom;
   }
 
-  #slink-bg-video {
-    object-position: 52% bottom;
-  }
-
-  #skill-bg-video {
-    object-position: 82% center;
-  }
-
-  #about-bg-video {
-    object-position: 74% 18%;
-  }
-
-  #contact-bg-video {
-    object-position: 52% center;
-  }
+  #slink-bg-video { object-position: 52% bottom; }
+  #skill-bg-video, #detail-bg-video { object-position: 82% center; }
+  #about-bg-video { object-position: 74% 18%; }
+  #contact-bg-video { object-position: 52% center; }
 
   .p3r-contact-overlay {
     background: radial-gradient(circle at 58% 35%, rgba(2, 12, 30, 0.12) 0%, rgba(1, 6, 16, 0.52) 100%);
+  }
+
+  .p3r-detail-overlay {
+    background: rgba(0, 10, 28, 0.55) !important;
   }
 
   .p3r-loading-screen {
@@ -2275,12 +2021,23 @@ div[id*="server-footer-ad"] {
     transform-origin: center center;
   }
 
-  .p3r-mail-row {
-    height: 82px;
+  .p3r-mail-row { height: 82px; }
+  .p3r-mail-icon-block { width: 105px; }
+}
+
+@media (max-width: 900px) {
+  .detail-main-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
   }
 
-  .p3r-mail-icon-block {
-    width: 105px;
+  .detail-header-row {
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .detail-numeral {
+    font-size: 3.5rem;
   }
 }
 
@@ -2291,31 +2048,12 @@ div[id*="server-footer-ad"] {
       linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0%, transparent 4%, transparent 95%, rgba(0, 0, 0, 0.28) 100%);
   }
 
-  /* Loading Screen */
-  .p3r-loading-screen {
-    padding: 2rem 1.25rem;
-  }
+  .p3r-loading-screen { padding: 2rem 1.25rem; }
+  .loading-hud-bottom { min-width: 0; width: 100%; max-width: 100%; }
+  .loading-title { font-size: clamp(1.5rem, 6.5vw, 2.2rem); }
+  .loading-percent { font-size: clamp(1.35rem, 5.5vw, 1.9rem); min-width: 3.4rem; }
+  .loading-track { height: 0.65rem; }
 
-  .loading-hud-bottom {
-    min-width: 0;
-    width: 100%;
-    max-width: 100%;
-  }
-
-  .loading-title {
-    font-size: clamp(1.5rem, 6.5vw, 2.2rem);
-  }
-
-  .loading-percent {
-    font-size: clamp(1.35rem, 5.5vw, 1.9rem);
-    min-width: 3.4rem;
-  }
-
-  .loading-track {
-    height: 0.65rem;
-  }
-
-  /* Main Menu */
   .menu-profile-header {
     top: max(1.25rem, env(safe-area-inset-top));
     right: 1.25rem;
@@ -2346,23 +2084,11 @@ div[id*="server-footer-ad"] {
     transform-origin: left center;
   }
 
-  .option-item {
-    margin-top: -6.1rem;
-  }
+  .option-item { margin-top: -6.1rem; }
+  .option-item:first-of-type { margin-top: 0; }
+  .option-hitbox { height: 5.4rem; }
+  .hud-controls { display: none; }
 
-  .option-item:first-of-type {
-    margin-top: 0;
-  }
-
-  .option-hitbox {
-    height: 5.4rem;
-  }
-
-  .hud-controls {
-    display: none;
-  }
-
-  /* Shared Subpage Viewport & Header */
   .slink-viewport {
     padding: max(1rem, env(safe-area-inset-top)) 0 0 0;
     height: 100%;
@@ -2408,7 +2134,6 @@ div[id*="server-footer-ad"] {
     padding-top: 4px;
   }
 
-  /* Subpage Bottom HUD Bar */
   .slink-bottom-hud,
   .p3r-contact-bottom-hud {
     position: fixed;
@@ -2454,11 +2179,11 @@ div[id*="server-footer-ad"] {
   #slink-back-btn .control-key,
   #skill-back-btn .control-key,
   #about-back-btn .control-key,
-  #contact-back-btn .control-key {
+  #contact-back-btn .control-key,
+  #detail-back-btn .control-key {
     display: none;
   }
 
-  /* Project Cards */
   .slink-cards-container {
     margin-left: 0;
     width: 100%;
@@ -2480,32 +2205,13 @@ div[id*="server-footer-ad"] {
     transform: skewX(var(--card-skew)) translateX(4px) !important;
   }
 
-  .card-numeral-box {
-    width: 52px;
-  }
+  .card-numeral-box { width: 52px; }
+  .card-numeral-text { font-size: 1.25rem; }
+  .card-main-body { padding: 0 1.4rem 0 0.95rem; min-width: 0; }
+  .card-title-text { font-size: 1.08rem; }
+  .card-subtitle-text { font-size: 0.78rem; }
+  .card-red-accent { width: 18px; }
 
-  .card-numeral-text {
-    font-size: 1.25rem;
-  }
-
-  .card-main-body {
-    padding: 0 1.4rem 0 0.95rem;
-    min-width: 0;
-  }
-
-  .card-title-text {
-    font-size: 1.08rem;
-  }
-
-  .card-subtitle-text {
-    font-size: 0.78rem;
-  }
-
-  .card-red-accent {
-    width: 18px;
-  }
-
-  /* Skills */
   .p3r-skill-tabs {
     margin-left: 0;
     padding: 0 1rem;
@@ -2536,9 +2242,7 @@ div[id*="server-footer-ad"] {
     padding: 0 1rem 5.5rem 1rem;
   }
 
-  .p3r-group-title {
-    font-size: 0.98rem;
-  }
+  .p3r-group-title { font-size: 0.98rem; }
 
   .p3r-stat-row {
     flex-direction: column;
@@ -2548,27 +2252,11 @@ div[id*="server-footer-ad"] {
     transform: skewX(-5deg);
   }
 
-  .p3r-stat-row:hover {
-    transform: skewX(-5deg) translateX(3px);
-  }
+  .p3r-stat-row:hover { transform: skewX(-5deg) translateX(3px); }
+  .p3r-stat-name-col { width: 100%; transform: skewX(5deg); }
+  .p3r-stat-name { font-size: 0.95rem; }
+  .p3r-stat-bar-track { width: 100%; flex: none; height: 14px; transform: skewX(-6deg); }
 
-  .p3r-stat-name-col {
-    width: 100%;
-    transform: skewX(5deg);
-  }
-
-  .p3r-stat-name {
-    font-size: 0.95rem;
-  }
-
-  .p3r-stat-bar-track {
-    width: 100%;
-    flex: none;
-    height: 14px;
-    transform: skewX(-6deg);
-  }
-
-  /* About */
   #about-page .slink-video-overlay {
     background: rgba(0, 12, 32, 0.06);
   }
@@ -2579,51 +2267,20 @@ div[id*="server-footer-ad"] {
     margin: 0 1rem;
     padding: 20px 18px;
     gap: 16px;
-    background: rgba(9, 13, 20, 0.80);
+    background: rgba(9, 13, 20, 0.8);
     backdrop-filter: blur(2px);
   }
 
-  .p3r-about-top-row {
-    gap: 14px;
-  }
+  .p3r-about-top-row { gap: 14px; }
+  .p3r-photo-box { width: 82px; height: 82px; border-radius: 10px; }
+  .p3r-about-name { font-size: clamp(1.2rem, 5.2vw, 1.6rem); }
+  .p3r-about-bio { gap: 12px; line-height: 1.62; }
+  .p3r-about-p { font-size: 0.9rem; }
+  .p3r-about-quote { padding: 12px 14px; gap: 10px; }
+  .p3r-quote-mark { font-size: 1.5rem; }
+  .p3r-quote-text { font-size: 0.85rem; }
+  .p3r-quote-author { font-size: 0.8rem; }
 
-  .p3r-photo-box {
-    width: 82px;
-    height: 82px;
-    border-radius: 10px;
-  }
-
-  .p3r-about-name {
-    font-size: clamp(1.2rem, 5.2vw, 1.6rem);
-  }
-
-  .p3r-about-bio {
-    gap: 12px;
-    line-height: 1.62;
-  }
-
-  .p3r-about-p {
-    font-size: 0.9rem;
-  }
-
-  .p3r-about-quote {
-    padding: 12px 14px;
-    gap: 10px;
-  }
-
-  .p3r-quote-mark {
-    font-size: 1.5rem;
-  }
-
-  .p3r-quote-text {
-    font-size: 0.85rem;
-  }
-
-  .p3r-quote-author {
-    font-size: 0.8rem;
-  }
-
-  /* Contact */
   .p3r-contact-viewport {
     align-items: flex-end;
     justify-content: center;
@@ -2639,102 +2296,85 @@ div[id*="server-footer-ad"] {
     margin: 0;
   }
 
-  .p3r-mail-phone-card {
-    padding: 14px 18px 18px 16px;
+  .p3r-mail-phone-card { padding: 14px 18px 18px 16px; }
+  .p3r-mail-header-row { height: auto; margin-bottom: 8px; }
+  .p3r-mail-watermark { font-size: clamp(2.2rem, 10vw, 3.1rem); }
+  .p3r-mail-list-container { gap: 8px; padding-right: 4px; }
+  .p3r-mail-row { height: 56px; }
+  .p3r-mail-row:hover, .p3r-mail-row.active { transform: translateX(4px); }
+  .p3r-mail-icon-block { width: 68px; }
+  .p3r-mail-icon-block svg { width: 22px; height: 22px; }
+  .p3r-mail-content-block { padding: 6px 12px 6px 8px; min-width: 0; }
+  .p3r-mail-sender-row { font-size: 0.88rem; gap: 6px; }
+  .p3r-mail-env-icon { width: 14px; height: 11px; }
+  .p3r-mail-row-line { margin: 4px 0; }
+  .p3r-mail-msg-text { font-size: 0.9rem; }
+  .p3r-mail-row-empty { height: 38px; }
+
+  /* Project Detail Mobile */
+  .detail-container {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: max(1.25rem, env(safe-area-inset-top)) 1rem max(1.5rem, env(safe-area-inset-bottom)) 1rem;
   }
 
-  .p3r-mail-header-row {
-    height: auto;
-    margin-bottom: 8px;
+  .detail-header-row {
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
   }
 
-  .p3r-mail-watermark {
-    font-size: clamp(2.2rem, 10vw, 3.1rem);
+  .detail-profile-name {
+    font-size: 0.8rem;
+    margin-bottom: 1.2rem;
   }
 
-  .p3r-mail-list-container {
-    gap: 8px;
-    padding-right: 4px;
+  .detail-container .p3r-geometric-header {
+    width: min(76vw, 310px);
+    height: 58px;
+    margin-bottom: 0;
   }
 
-  .p3r-mail-row {
-    height: 56px;
+  #detail-banner-title {
+    font-size: clamp(1.35rem, 5.6vw, 2rem);
+    white-space: nowrap;
+    margin-left: 1rem;
   }
 
-  .p3r-mail-row:hover,
-  .p3r-mail-row.active {
-    transform: translateX(4px);
+  .detail-numeral {
+    font-size: 2.6rem;
+    flex-shrink: 0;
   }
 
-  .p3r-mail-icon-block {
-    width: 68px;
+  .detail-card {
+    padding: 1.4rem 1.2rem;
+    transform: none;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
   }
 
-  .p3r-mail-icon-block svg {
-    width: 22px;
-    height: 22px;
+  .detail-card > * { transform: none; }
+  .detail-project-title { font-size: clamp(1.6rem, 7vw, 2.3rem); }
+  .detail-project-tagline { font-size: 0.98rem; margin-bottom: 1.2rem; }
+  .detail-text-block { font-size: 0.92rem; line-height: 1.65; }
+  .detail-info-box { padding: 1.2rem; }
+
+  .detail-bottom-hud {
+    position: static;
+    padding-top: 0.5rem;
+    justify-content: flex-end;
   }
 
-  .p3r-mail-content-block {
-    padding: 6px 12px 6px 8px;
-    min-width: 0;
-  }
-
-  .p3r-mail-sender-row {
-    font-size: 0.88rem;
-    gap: 6px;
-  }
-
-  .p3r-mail-env-icon {
-    width: 14px;
-    height: 11px;
-  }
-
-  .p3r-mail-row-line {
-    margin: 4px 0;
-  }
-
-  .p3r-mail-msg-text {
-    font-size: 0.9rem;
-  }
-
-  .p3r-mail-row-empty {
-    height: 38px;
-  }
-
-  /* Modal */
-  .modal-card {
-    max-width: 94vw;
-    max-height: 88dvh;
-  }
-
-  .modal-header {
-    padding: 0.9rem 1.15rem;
-  }
-
-  .modal-title {
-    font-size: 1.5rem;
-  }
-
-  .modal-tag {
-    font-size: 0.75rem;
-  }
-
-  .modal-body {
-    padding: 1.15rem;
-  }
-
-  .modal-content-grid {
-    grid-template-columns: 1fr;
-    gap: 0.9rem;
-  }
-
-  .modal-footer {
-    padding: 0.75rem 1.15rem;
+  .detail-bottom-hud .slink-hud-btn {
+    min-height: 44px;
+    padding: 0.45rem 1.1rem;
   }
 }
 
-/* Fine Mobile Menu Scaling Breakpoints */
+@media (max-width: 480px) {
+  .detail-actions-row { flex-direction: column; }
+  .p3r-btn-primary { width: 100%; justify-content: center; }
+}
+
 @media (max-width: 560px) {
   .menu-column {
     left: 2vw;
@@ -2759,7 +2399,6 @@ div[id*="server-footer-ad"] {
   }
 }
 
-/* Short Landscape Mobile */
 @media (max-width: 1023px) and (max-height: 500px) {
   .menu-column {
     top: 50%;
@@ -2772,16 +2411,10 @@ div[id*="server-footer-ad"] {
     margin-bottom: 0.65rem;
   }
 
-  .p3r-banner-title {
-    font-size: 1.9rem;
-  }
+  .p3r-banner-title { font-size: 1.9rem; }
 
   .slink-profile-header {
     margin-top: 0.25rem;
     margin-bottom: 0.4rem;
   }
 }
-
-
-
-

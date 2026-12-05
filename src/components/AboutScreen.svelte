@@ -1,0 +1,103 @@
+<script>
+  import { siteConfig, hudText, aboutPageData } from "../data.js";
+  import GeometricHeader from "./GeometricHeader.svelte";
+
+  let {
+    pageEl = $bindable(null),
+    videoEl = $bindable(null),
+    backBtnEl = $bindable(null),
+    headerAnimKey = 0,
+    preloadVideo = false,
+    onclose = () => {}
+  } = $props();
+</script>
+
+<section
+  bind:this={pageEl}
+  id="about-page"
+  class="p3r-slink-screen p3r-about-screen"
+  aria-label="About Screen"
+  aria-hidden="true"
+>
+  <div class="slink-video-container" aria-hidden="true">
+    <video
+      bind:this={videoEl}
+      id="about-bg-video"
+      class="slink-bg-video"
+      loop
+      muted
+      playsinline
+      preload={preloadVideo ? "auto" : "none"}
+    >
+      <source src={aboutPageData.backgroundVideo} type="video/mp4" />
+    </video>
+    <div class="slink-video-overlay" aria-hidden="true"></div>
+  </div>
+
+  <div class="slink-viewport p3r-about-viewport">
+    <div class="slink-left-column p3r-about-left-column">
+      <div class="slink-profile-header" aria-hidden="true">
+        <div class="slink-profile-name">{siteConfig.profileName}</div>
+      </div>
+
+      {#key headerAnimKey}
+        <GeometricHeader
+          title={aboutPageData.headerTitle}
+          headerId="about-header-div"
+          titleId="about-header-text"
+          animating={true}
+        />
+      {/key}
+
+      <div class="p3r-about-card" role="region" aria-label="About Profile Card">
+        <div class="p3r-about-card-inner">
+          <div class="p3r-about-top-row">
+            <div class="p3r-photo-box" aria-label="Profile Photo">
+              <img src={aboutPageData.photo} alt={aboutPageData.photoAlt} class="p3r-photo-img" />
+            </div>
+
+            <div class="p3r-about-identity">
+              <h2 class="p3r-about-name">{aboutPageData.name}</h2>
+              {#if aboutPageData.role}
+                <div class="p3r-about-title">{aboutPageData.role}</div>
+              {/if}
+            </div>
+          </div>
+
+          <div class="p3r-about-bio">
+            {#each aboutPageData.paragraphs as paragraph, i (i)}
+              <p class="p3r-about-p">{paragraph}</p>
+            {/each}
+          </div>
+
+          {#if aboutPageData.quote?.text}
+            <div class="p3r-about-quote">
+              <div class="p3r-quote-mark" aria-hidden="true">“</div>
+              <div class="p3r-quote-content">
+                <blockquote class="p3r-quote-text">{aboutPageData.quote.text}</blockquote>
+                {#if aboutPageData.quote.author}
+                  <cite class="p3r-quote-author">{aboutPageData.quote.author}</cite>
+                {/if}
+              </div>
+            </div>
+          {/if}
+        </div>
+      </div>
+    </div>
+
+    <div class="slink-bottom-hud">
+      <div class="buttons-row">
+        <button
+          bind:this={backBtnEl}
+          id="about-back-btn"
+          class="control-item slink-hud-btn"
+          aria-label="Close About Screen"
+          onclick={onclose}
+        >
+          <div class="control-key">{hudText.escKey}</div>
+          <span class="control-text">{hudText.close}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
