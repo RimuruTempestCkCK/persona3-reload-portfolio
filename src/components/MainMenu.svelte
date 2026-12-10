@@ -1,6 +1,7 @@
 <script>
   import { siteConfig, hudText } from "../data/site.js";
   import { mainMenuData } from "../data/menu.js";
+  import { primeVideo } from "../lib/video.js";
 
   const SELECTOR_PATH =
     "M 24.853754, 93.31573 135.14625, 49.684266 114.14751, 97.331142 Z";
@@ -26,8 +27,12 @@
     hasSwitchedToLoop = true;
 
     if (loopVideoEl) {
-      if (loopVideoEl.preload !== "auto") loopVideoEl.preload = "auto";
-      loopVideoEl.currentTime = 0;
+      primeVideo(loopVideoEl, "auto");
+      if (loopVideoEl.readyState >= 1) {
+        try {
+          loopVideoEl.currentTime = 0;
+        } catch (_) {}
+      }
       const playPromise = loopVideoEl.play();
       if (playPromise !== undefined) {
         playPromise
@@ -50,9 +55,7 @@
   function handleIntroTimeUpdate() {
     if (!introVideoEl || hasSwitchedToLoop || !(introVideoEl.duration > 0)) return;
     if (introVideoEl.currentTime >= introVideoEl.duration * 0.4) {
-      if (loopVideoEl && loopVideoEl.preload !== "auto") {
-        loopVideoEl.preload = "auto";
-      }
+      primeVideo(loopVideoEl, "auto");
     }
     if (introVideoEl.currentTime >= introVideoEl.duration - 0.08) {
       switchToLoopVideo();
@@ -77,25 +80,36 @@
     class="background-video bg-video-intro"
     class:fade-out={introFading}
     style:display={introHidden ? "none" : undefined}
-    src={mainMenuData.introVideo}
+    poster={mainMenuData.introPoster}
     muted
     playsinline
-    preload="metadata"
+    preload="auto"
+    oncanplay={() => primeVideo(loopVideoEl, "auto")}
     onended={switchToLoopVideo}
     onerror={switchToLoopVideo}
     ontimeupdate={handleIntroTimeUpdate}
-  ></video>
+  >
+    <source src={mainMenuData.introVideo} type="video/mp4" />
+    {#if mainMenuData.introVideoWebm}
+      <source src={mainMenuData.introVideoWebm} type="video/webm" />
+    {/if}
+  </video>
 
   <video
     bind:this={loopVideoEl}
     id="background-video-loop"
     class="background-video bg-video-loop"
-    src={mainMenuData.loopVideo}
+    poster={mainMenuData.loopPoster}
     loop
     muted
     playsinline
     preload="none"
-  ></video>
+  >
+    <source src={mainMenuData.loopVideo} type="video/mp4" />
+    {#if mainMenuData.loopVideoWebm}
+      <source src={mainMenuData.loopVideoWebm} type="video/webm" />
+    {/if}
+  </video>
 
   <div id="side-number" class="side-number">
     <span>{String(selectedIndex + 1).padStart(2, "0")}</span>

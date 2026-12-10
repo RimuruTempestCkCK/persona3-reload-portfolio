@@ -56,7 +56,6 @@ export function getAudioContext() {
 }
 
 export function loadAudioBuffers() {
-  initPools();
   if (buffersLoadPromise) return buffersLoadPromise;
 
   buffersLoadPromise = (async () => {
@@ -93,7 +92,6 @@ function playAudioChannel({
   volume = 0.6,
   onPlaySuccess
 }) {
-  initPools();
   const ctx = getAudioContext();
   if (ctx && ctx.state === "running" && buffer) {
     try {
@@ -124,6 +122,7 @@ function playAudioChannel({
     } catch (_) {}
   }
 
+  initPools();
   if (pool && pool.length > 0) {
     try {
       const idx = getPoolIdx();

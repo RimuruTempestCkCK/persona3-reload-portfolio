@@ -1,6 +1,7 @@
 <script>
   import { hudText } from "../data/site.js";
   import { contactPageData } from "../data/contact.js";
+  import { primeVideo } from "../lib/video.js";
 
   let {
     pageEl = $bindable(null),
@@ -12,6 +13,12 @@
     onselect = () => {},
     onclose = () => {}
   } = $props();
+
+  $effect(() => {
+    if (preloadVideo && videoEl) {
+      primeVideo(videoEl, "auto");
+    }
+  });
 </script>
 
 <section
@@ -26,11 +33,15 @@
       bind:this={videoEl}
       id="contact-bg-video"
       class="slink-bg-video"
+      poster={contactPageData.backgroundPoster}
       loop
       muted
       playsinline
       preload={preloadVideo ? "auto" : "none"}
     >
+      {#if contactPageData.backgroundVideoWebm}
+        <source src={contactPageData.backgroundVideoWebm} type="video/webm" />
+      {/if}
       <source src={contactPageData.backgroundVideo} type="video/mp4" />
     </video>
     <div class="slink-video-overlay p3r-contact-overlay" aria-hidden="true"></div>

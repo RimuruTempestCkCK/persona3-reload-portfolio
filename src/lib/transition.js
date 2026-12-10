@@ -1,4 +1,5 @@
 import { playCloseMenuSFX } from "./audio.js";
+import { primeVideo } from "./video.js";
 
 /**
  * Wavy Ripple Geometric Math & WAAPI Screen Transition Engine
@@ -131,7 +132,12 @@ export function executeWavyReveal({
   pageEl.setAttribute("aria-hidden", "false");
 
   if (videoEl) {
-    videoEl.currentTime = 0;
+    primeVideo(videoEl, "auto");
+    if (videoEl.readyState >= 1) {
+      try {
+        videoEl.currentTime = 0;
+      } catch (_) {}
+    }
     videoEl.muted = true;
     videoEl.play().catch(() => {});
   }

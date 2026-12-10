@@ -19,6 +19,7 @@
     executeWavyReveal,
     executeWavyClose
   } from "./lib/transition.js";
+  import { primeVideo, waitForFirstFrame } from "./lib/video.js";
 
   import LoadingScreen from "./components/LoadingScreen.svelte";
   import MainMenu from "./components/MainMenu.svelte";
@@ -55,11 +56,14 @@
   let skillHeaderKey = $state(0);
   let aboutHeaderKey = $state(0);
 
-  // Speculative video preload flags
+  // Speculative video preload flags (gated behind main video readiness + hover debounce)
   let preloadProjectVideo = $state(false);
+  let preloadDetailVideo = $state(false);
   let preloadSkillVideo = $state(false);
   let preloadAboutVideo = $state(false);
   let preloadContactVideo = $state(false);
+  let mainVideoReady = $state(false);
+  let hoverPreloadTimer = null;
 
   // DOM bindings
   let mainMenuRef = $state(null);
@@ -96,6 +100,43 @@
     projectsPageData.projects[selectedSlinkIndex] || projectsPageData.projects[0]
   );
 
+  function scheduleSubVideoPreload(index, delayMs = 160) {
+    if (hoverPreloadTimer) {
+      clearTimeout(hoverPreloadTimer);
+      hoverPreloadTimer = null;
+    }
+    if (!mainVideoReady) return;
+
+    hoverPreloadTimer = setTimeout(() => {
+      hoverPreloadTimer = null;
+      if (index === 0) {
+        preloadProjectVideo = true;
+        primeVideo(slinkBgVideo, "auto");
+      } else if (index === 1) {
+        preloadSkillVideo = true;
+        primeVideo(skillBgVideo, "auto");
+      } else if (index === 2) {
+        preloadAboutVideo = true;
+        primeVideo(aboutBgVideo, "auto");
+      } else if (index === 3) {
+        preloadContactVideo = true;
+        primeVideo(contactBgVideo, "auto");
+      }
+    }, delayMs);
+  }
+
+  function markMainVideoReady() {
+    if (mainVideoReady) return;
+    mainVideoReady = true;
+    scheduleSubVideoPreload(selectedIndex, 100);
+  }
+
+  $effect(() => {
+    if (hasSwitchedToLoop) {
+      markMainVideoReady();
+    }
+  });
+
   function setMenuIndex(index, silent = false) {
     if (index === selectedIndex && silent) return;
     const changed = index !== selectedIndex;
@@ -105,10 +146,7 @@
       playNavSFX(isStarted);
     }
 
-    if (index === 0) preloadProjectVideo = true;
-    else if (index === 1) preloadSkillVideo = true;
-    else if (index === 2) preloadAboutVideo = true;
-    else if (index === 3) preloadContactVideo = true;
+    scheduleSubVideoPreload(index, 160);
   }
 
   function pauseMainLoopVideo() {
@@ -139,6 +177,8 @@
       videoEl: slinkBgVideo,
       onComplete: () => {
         isWavyTransitionRunning = false;
+        preloadDetailVideo = true;
+        primeVideo(detailBgVideo, "auto");
       }
     });
   }
@@ -371,21 +411,29 @@
     menuEntered = true;
 
     if (introVideoEl) {
-      if (introVideoEl.preload !== "auto") introVideoEl.preload = "auto";
-      introVideoEl.currentTime = 0;
+      primeVideo(introVideoEl, "auto");
+      if (introVideoEl.readyState >= 1) {
+        try {
+          introVideoEl.currentTime = 0;
+        } catch (_) {}
+      }
       introVideoEl.muted = true;
+      introVideoEl.addEventListener("canplaythrough", markMainVideoReady, { once: true });
+      setTimeout(markMainVideoReady, 1200);
       const playP = introVideoEl.play();
       if (playP !== undefined) {
         playP.catch(() => {
           mainMenuRef?.switchToLoopVideo();
         });
       }
+    } else {
+      markMainVideoReady();
     }
   }
 
   async function startLoadingSequence() {
     let current = 0;
-    let target = 15;
+    let target = 20;
 
     const tickerPromise = new Promise((resolve) => {
       function tick() {
@@ -407,27 +455,28 @@
     if (introVideoEl) {
       introVideoEl.muted = true;
       introVideoEl.defaultMuted = true;
+      primeVideo(introVideoEl, "auto");
     }
     if (loopVideoEl) {
       loopVideoEl.muted = true;
       loopVideoEl.defaultMuted = true;
     }
 
-    loadAudioBuffers();
-    target = 55;
+    target = 60;
 
-    try {
-      if (document.fonts && document.fonts.ready) {
-        await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 120))]);
-      }
-    } catch (_) {}
+    const fontsReady =
+      document.fonts && document.fonts.ready
+        ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 180))]).catch(() => {})
+        : Promise.resolve();
+
+    await Promise.all([waitForFirstFrame(introVideoEl, 380), fontsReady]);
 
     target = 100;
     await tickerPromise;
     loadingProgress = 100;
     isLoaded = true;
 
-    await new Promise((r) => setTimeout(r, 60));
+    await new Promise((r) => setTimeout(r, 40));
 
     const ctx = getAudioContext();
     if (ctx && ctx.state !== "running") {
@@ -530,7 +579,11 @@
 
   onMount(() => {
     document.title = siteConfig.title;
-    loadAudioBuffers();
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(() => loadAudioBuffers(), { timeout: 600 });
+    } else {
+      setTimeout(() => loadAudioBuffers(), 150);
+    }
 
     const cleanupUnlocker = setupAudioUnlocker(({ shouldPlayMenuUtama }) => {
       if (isStarted && shouldPlayMenuUtama()) {
@@ -597,26 +650,36 @@
       startLoadingSequence();
     }
 
-    const removeAds = () => {
-      document
-        .querySelectorAll('.server-footer-ad, [class*="server-footer-ad"], div[id*="server-footer-ad"]')
-        .forEach((ad) => ad.remove());
+    const adSelector = '.server-footer-ad, [class*="server-footer-ad"], div[id*="server-footer-ad"]';
+    const removeAdsIn = (root) => {
+      if (!root || root.nodeType !== 1) return;
+      if (root.matches && root.matches(adSelector)) {
+        root.remove();
+        return;
+      }
+      if (root.querySelectorAll) {
+        root.querySelectorAll(adSelector).forEach((ad) => ad.remove());
+      }
     };
-    removeAds();
+    removeAdsIn(document.body);
 
     const observer = new MutationObserver((mutations) => {
       for (const m of mutations) {
-        if (m.addedNodes.length > 0) {
-          removeAds();
-          break;
+        for (const node of m.addedNodes) {
+          if (node.nodeType === 1) {
+            removeAdsIn(node);
+          }
         }
       }
     });
-    observer.observe(document.documentElement, { childList: true, subtree: true });
+    if (document.body) {
+      observer.observe(document.body, { childList: true });
+    }
 
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
+      if (hoverPreloadTimer) clearTimeout(hoverPreloadTimer);
       cleanupUnlocker();
       observer.disconnect();
       window.removeEventListener("keydown", handleKeyDown);
@@ -670,6 +733,7 @@
   bind:backBtnEl={detailBackBtn}
   project={activeProject}
   headerAnimKey={detailHeaderKey}
+  preloadVideo={preloadDetailVideo}
   onclose={closeProjectDetail}
 />
 

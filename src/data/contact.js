@@ -5,6 +5,8 @@
 
 export const contactPageData = {
   backgroundVideo: "assets/contact-bg.mp4",
+  backgroundVideoWebm: "assets/contact-bg.webm",
+  backgroundPoster: "assets/contact-bg-poster.webp",
   watermark: "MAIL",
   emptySlotText: "No Message",
   channels: [

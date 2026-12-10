@@ -2,6 +2,7 @@
   import { siteConfig, hudText } from "../data/site.js";
   import { aboutPageData } from "../data/about.js";
   import GeometricHeader from "./GeometricHeader.svelte";
+  import { primeVideo } from "../lib/video.js";
 
   let {
     pageEl = $bindable(null),
@@ -11,6 +12,12 @@
     preloadVideo = false,
     onclose = () => {}
   } = $props();
+
+  $effect(() => {
+    if (preloadVideo && videoEl) {
+      primeVideo(videoEl, "auto");
+    }
+  });
 </script>
 
 <section
@@ -25,12 +32,16 @@
       bind:this={videoEl}
       id="about-bg-video"
       class="slink-bg-video"
+      poster={aboutPageData.backgroundPoster}
       loop
       muted
       playsinline
       preload={preloadVideo ? "auto" : "none"}
     >
       <source src={aboutPageData.backgroundVideo} type="video/mp4" />
+      {#if aboutPageData.backgroundVideoWebm}
+        <source src={aboutPageData.backgroundVideoWebm} type="video/webm" />
+      {/if}
     </video>
     <div class="slink-video-overlay" aria-hidden="true"></div>
   </div>
@@ -54,7 +65,7 @@
         <div class="p3r-about-card-inner">
           <div class="p3r-about-top-row">
             <div class="p3r-photo-box" aria-label="Profile Photo">
-              <img src={aboutPageData.photo} alt={aboutPageData.photoAlt} class="p3r-photo-img" />
+              <img src={aboutPageData.photo} alt={aboutPageData.photoAlt} class="p3r-photo-img" loading="lazy" decoding="async" />
             </div>
 
             <div class="p3r-about-identity">

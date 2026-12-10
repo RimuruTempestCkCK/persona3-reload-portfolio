@@ -2,6 +2,7 @@
   import { siteConfig, hudText } from "../data/site.js";
   import { projectsPageData } from "../data/projects.js";
   import GeometricHeader from "./GeometricHeader.svelte";
+  import { primeVideo } from "../lib/video.js";
 
   let {
     pageEl = $bindable(null),
@@ -17,6 +18,12 @@
     onconfirm = () => {},
     onclose = () => {}
   } = $props();
+
+  $effect(() => {
+    if (preloadVideo && videoEl) {
+      primeVideo(videoEl, "auto");
+    }
+  });
 </script>
 
 <section
@@ -31,12 +38,16 @@
       bind:this={videoEl}
       id="slink-bg-video"
       class="slink-bg-video"
+      poster={projectsPageData.backgroundPoster}
       loop
       muted
       playsinline
       preload={preloadVideo ? "auto" : "none"}
     >
       <source src={projectsPageData.backgroundVideo} type="video/mp4" />
+      {#if projectsPageData.backgroundVideoWebm}
+        <source src={projectsPageData.backgroundVideoWebm} type="video/webm" />
+      {/if}
     </video>
     <div class="slink-video-overlay" aria-hidden="true"></div>
   </div>

@@ -2,6 +2,7 @@
   import { siteConfig, hudText } from "../data/site.js";
   import { skillsPageData } from "../data/skills.js";
   import GeometricHeader from "./GeometricHeader.svelte";
+  import { primeVideo } from "../lib/video.js";
 
   let {
     pageEl = $bindable(null),
@@ -20,6 +21,12 @@
     skillsPageData.categories.find((g) => g.id === currentTab) ||
       skillsPageData.categories[0]
   );
+
+  $effect(() => {
+    if (preloadVideo && videoEl) {
+      primeVideo(videoEl, "auto");
+    }
+  });
 </script>
 
 <section
@@ -34,12 +41,16 @@
       bind:this={videoEl}
       id="skill-bg-video"
       class="slink-bg-video"
+      poster={skillsPageData.backgroundPoster}
       loop
       muted
       playsinline
       preload={preloadVideo ? "auto" : "none"}
     >
       <source src={skillsPageData.backgroundVideo} type="video/mp4" />
+      {#if skillsPageData.backgroundVideoWebm}
+        <source src={skillsPageData.backgroundVideoWebm} type="video/webm" />
+      {/if}
     </video>
     <div class="slink-video-overlay" aria-hidden="true"></div>
   </div>

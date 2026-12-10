@@ -3,6 +3,7 @@
   import { projectsPageData } from "../data/projects.js";
   import GeometricHeader from "./GeometricHeader.svelte";
   import { playNavSFX } from "../lib/audio.js";
+  import { primeVideo } from "../lib/video.js";
 
   let {
     pageEl = $bindable(null),
@@ -10,10 +11,17 @@
     backBtnEl = $bindable(null),
     project = projectsPageData.projects[0],
     headerAnimKey = 0,
+    preloadVideo = false,
     onclose = () => {}
   } = $props();
 
   let hasLiveDemo = $derived(Boolean(project?.demoUrl && project.demoUrl !== "#"));
+
+  $effect(() => {
+    if (preloadVideo && videoEl) {
+      primeVideo(videoEl, "auto");
+    }
+  });
 </script>
 
 <section
@@ -28,12 +36,16 @@
       bind:this={videoEl}
       id="detail-bg-video"
       class="slink-bg-video"
+      poster={projectsPageData.detailBackgroundPoster}
       loop
       muted
       playsinline
-      preload="none"
+      preload={preloadVideo ? "auto" : "none"}
     >
       <source src={projectsPageData.detailBackgroundVideo} type="video/mp4" />
+      {#if projectsPageData.detailBackgroundVideoWebm}
+        <source src={projectsPageData.detailBackgroundVideoWebm} type="video/webm" />
+      {/if}
     </video>
     <div class="slink-video-overlay p3r-detail-overlay" aria-hidden="true"></div>
   </div>

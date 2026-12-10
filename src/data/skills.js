@@ -6,6 +6,8 @@
 export const skillsPageData = {
   headerTitle: "SKILLS",
   backgroundVideo: "assets/makoto-wallpaper.mp4",
+  backgroundVideoWebm: "assets/makoto-wallpaper.webm",
+  backgroundPoster: "assets/makoto-wallpaper-poster.webp",
   defaultCategory: "frontend",
   categories: [
     {

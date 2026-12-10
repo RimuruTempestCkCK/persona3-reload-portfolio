@@ -6,6 +6,8 @@
 export const aboutPageData = {
   headerTitle: "ABOUT",
   backgroundVideo: "assets/about-bg.mp4",
+  backgroundVideoWebm: "assets/about-bg.webm",
+  backgroundPoster: "assets/about-bg-poster.webp",
   photo: "assets/profile.jpg",
   photoAlt: "Firdinal Juliandre",
   name: "FIRDINAL JULIANDRE",
