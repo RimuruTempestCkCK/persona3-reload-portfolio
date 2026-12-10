@@ -3,7 +3,7 @@
  */
 
 export const siteConfig = {
-  title: "Persona 3 Reload Pause Menu | Portfolio",
+  title: "Firdinal Juliandre | Portfolio",
   description:
     "Pixel-perfect recreation of Persona 3 Reload's Pause Menu built with Svelte.",
   themeColor: "#001233",

@@ -5,7 +5,7 @@
 export const mainMenuData = {
   introVideo: "assets/bg-intro.mp4",
   introVideoWebm: "assets/bg-intro.webm",
-  introPoster: "assets/bg-intro-poster.webp",
+  introPoster: "assets/bg-loop-poster.webp",
   loopVideo: "assets/bg-loop.mp4",
   loopVideoWebm: "assets/bg-loop.webm",
   loopPoster: "assets/bg-loop-poster.webp",

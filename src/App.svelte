@@ -91,10 +91,10 @@
   let contactBgVideo = $state(null);
   let contactBackBtn = $state(null);
 
-  const supportsFineHover =
+  let supportsFineHover = $state(
     typeof window !== "undefined" &&
-    window.matchMedia &&
-    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      Boolean(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches)
+  );
 
   let activeProject = $derived(
     projectsPageData.projects[selectedSlinkIndex] || projectsPageData.projects[0]
@@ -380,7 +380,7 @@
 
     executeWavyClose({
       pageEl: contactPageEl,
-      exitOrigin: getElementOrigin(contactBackBtn, 80, window.innerHeight - 60),
+      exitOrigin: getElementOrigin(contactBackBtn, window.innerWidth - 120, window.innerHeight - 55),
       bodyClass: "contact-screen-active",
       videoEl: contactBgVideo,
       onComplete: () => {
@@ -676,10 +676,23 @@
       observer.observe(document.body, { childList: true });
     }
 
+    const hoverMq =
+      typeof window !== "undefined" && window.matchMedia
+        ? window.matchMedia("(hover: hover) and (pointer: fine)")
+        : null;
+    const handleHoverMqChange = (e) => {
+      supportsFineHover = e.matches;
+    };
+    if (hoverMq) {
+      supportsFineHover = hoverMq.matches;
+      hoverMq.addEventListener("change", handleHoverMqChange);
+    }
+
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
       if (hoverPreloadTimer) clearTimeout(hoverPreloadTimer);
+      if (hoverMq) hoverMq.removeEventListener("change", handleHoverMqChange);
       cleanupUnlocker();
       observer.disconnect();
       window.removeEventListener("keydown", handleKeyDown);
