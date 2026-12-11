@@ -200,9 +200,13 @@
     });
   }
 
-  function selectSlinkCard(index) {
+  function selectSlinkCard(index, shouldScroll = false) {
     selectedSlinkIndex = index;
     playNavSFX(isStarted);
+    if (shouldScroll) {
+      const cardEl = document.getElementById(`slink-card-${index}`);
+      cardEl?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
   }
 
   function openProjectDetail(clickEvent) {
@@ -509,10 +513,10 @@
         closeProjectPage();
       } else if (e.key === "ArrowDown" || e.key.toLowerCase() === "s") {
         e.preventDefault();
-        selectSlinkCard((selectedSlinkIndex + 1) % total);
+        selectSlinkCard((selectedSlinkIndex + 1) % total, true);
       } else if (e.key === "ArrowUp" || e.key.toLowerCase() === "w") {
         e.preventDefault();
-        selectSlinkCard((selectedSlinkIndex - 1 + total) % total);
+        selectSlinkCard((selectedSlinkIndex - 1 + total) % total, true);
       } else if (e.key === "Enter" || e.key === " " || e.key.toLowerCase() === "a") {
         e.preventDefault();
         openProjectDetail();

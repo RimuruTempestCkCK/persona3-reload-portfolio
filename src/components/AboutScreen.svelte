@@ -73,6 +73,9 @@
               {#if aboutPageData.role}
                 <div class="p3r-about-title">{aboutPageData.role}</div>
               {/if}
+              {#if aboutPageData.location}
+                <div class="p3r-about-location">{aboutPageData.location}</div>
+              {/if}
             </div>
           </div>
 
@@ -81,6 +84,30 @@
               <p class="p3r-about-p">{paragraph}</p>
             {/each}
           </div>
+
+          {#if aboutPageData.sections?.length}
+            {#each aboutPageData.sections as section (section.title)}
+              <div class="p3r-about-section">
+                <h3 class="p3r-about-section-title">{section.title}</h3>
+                <div class="p3r-about-exp-list">
+                  {#each section.items as item (`${section.title}-${item.role}-${item.org}`)}
+                    <div class="p3r-about-exp-item">
+                      <div class="p3r-about-exp-head">
+                        <span class="p3r-about-exp-role">{item.role}</span>
+                        <span class="p3r-about-exp-period">{item.period}</span>
+                      </div>
+                      <div class="p3r-about-exp-org">
+                        {item.org}{#if item.location}{" • "}{item.location}{/if}
+                      </div>
+                      {#if item.desc}
+                        <p class="p3r-about-exp-desc">{item.desc}</p>
+                      {/if}
+                    </div>
+                  {/each}
+                </div>
+              </div>
+            {/each}
+          {/if}
 
           {#if aboutPageData.quote?.text}
             <div class="p3r-about-quote">

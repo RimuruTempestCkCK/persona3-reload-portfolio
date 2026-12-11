@@ -1,6 +1,6 @@
 /**
  * Data Halaman SKILLS
- * Ubah nama kategori tab, judul grup, serta daftar skill dan persentasenya (0-100).
+ * Daftar keahlian teknis, database/API/mobile, soft skills, dan bahasa dari CV Firdinal Juliandre.
  */
 
 export const skillsPageData = {
@@ -8,59 +8,58 @@ export const skillsPageData = {
   backgroundVideo: "assets/makoto-wallpaper.mp4",
   backgroundVideoWebm: "assets/makoto-wallpaper.webm",
   backgroundPoster: "assets/makoto-wallpaper-poster.webp",
-  defaultCategory: "frontend",
+  defaultCategory: "backend",
   categories: [
     {
-      id: "frontend",
-      code: "01",
-      tabLabel: "SKILL CAT 01",
-      groupTitle: "TECHNICAL CATEGORY 01",
-      skills: [
-        { name: "Dummy Skill Item 01", level: 90 },
-        { name: "Dummy Skill Item 02", level: 85 },
-        { name: "Dummy Skill Item 03", level: 95 },
-        { name: "Dummy Skill Item 04", level: 80 },
-        { name: "Dummy Skill Item 05", level: 75 },
-        { name: "Dummy Skill Item 06", level: 88 }
-      ]
-    },
-    {
       id: "backend",
-      code: "02",
-      tabLabel: "SKILL CAT 02",
-      groupTitle: "TECHNICAL CATEGORY 02",
+      code: "01",
+      tabLabel: "WEB & BACKEND",
+      groupTitle: "BACKEND & WEB DEVELOPMENT",
       skills: [
-        { name: "Dummy Skill Item 01", level: 85 },
-        { name: "Dummy Skill Item 02", level: 80 },
-        { name: "Dummy Skill Item 03", level: 88 },
-        { name: "Dummy Skill Item 04", level: 75 },
-        { name: "Dummy Skill Item 05", level: 92 },
-        { name: "Dummy Skill Item 06", level: 78 }
+        { name: "C# & .NET Framework", level: 92 },
+        { name: "ASP.NET MVC", level: 92 },
+        { name: "PHP & Laravel", level: 90 },
+        { name: "JavaScript", level: 86 },
+        { name: "Golang (Gin Framework)", level: 82 }
       ]
     },
     {
-      id: "ai",
-      code: "03",
-      tabLabel: "SKILL CAT 03",
-      groupTitle: "TECHNICAL CATEGORY 03",
+      id: "data_mobile",
+      code: "02",
+      tabLabel: "DB, API & MOBILE",
+      groupTitle: "DATABASE, API & MOBILE / AI",
       skills: [
-        { name: "Dummy Skill Item 01", level: 90 },
-        { name: "Dummy Skill Item 02", level: 82 },
-        { name: "Dummy Skill Item 03", level: 85 },
-        { name: "Dummy Skill Item 04", level: 80 },
-        { name: "Dummy Skill Item 05", level: 84 }
+        { name: "REST & SOAP API Integration", level: 92 },
+        { name: "SQL Server", level: 90 },
+        { name: "MySQL", level: 90 },
+        { name: "Git, GitHub & Postman", level: 88 },
+        { name: "Kotlin (Android)", level: 85 },
+        { name: "Python (AI & Computer Vision)", level: 80 }
+      ]
+    },
+    {
+      id: "soft_skills",
+      code: "03",
+      tabLabel: "SOFT SKILLS",
+      groupTitle: "PROFESSIONAL & SOFT SKILLS",
+      skills: [
+        { name: "Problem Solving", level: 92 },
+        { name: "Teamwork & Collaboration", level: 92 },
+        { name: "Analytical Thinking", level: 90 },
+        { name: "Adaptability", level: 90 },
+        { name: "Critical Thinking", level: 88 },
+        { name: "Communication", level: 88 },
+        { name: "Time Management", level: 88 }
       ]
     },
     {
       id: "languages",
       code: "04",
-      tabLabel: "SKILL CAT 04",
-      groupTitle: "TECHNICAL CATEGORY 04",
+      tabLabel: "BAHASA",
+      groupTitle: "LANGUAGE PROFICIENCY",
       skills: [
-        { name: "Dummy Proficiency 01", level: 95 },
-        { name: "Dummy Proficiency 02", level: 85 },
-        { name: "Dummy Proficiency 03", level: 90 },
-        { name: "Dummy Proficiency 04", level: 80 }
+        { name: "Bahasa Indonesia", level: 100 },
+        { name: "English", level: 80 }
       ]
     }
   ]

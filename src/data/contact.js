@@ -1,6 +1,6 @@
 /**
  * Data Halaman CONTACT (MAIL UI)
- * Ubah email, link media sosial, dan teks yang ditampilkan di sini.
+ * Informasi kontak resmi dari CV Firdinal Juliandre.
  */
 
 export const contactPageData = {
@@ -8,34 +8,25 @@ export const contactPageData = {
   backgroundVideoWebm: "assets/contact-bg.webm",
   backgroundPoster: "assets/contact-bg-poster.webp",
   watermark: "MAIL",
-  emptySlotText: "No Message",
+  emptySlotText: "",
   channels: [
     {
       id: "gmail",
       sender: "Gmail",
-      displayText: "rimurudotcom@gmail.com",
-      href: "mailto:rimurudotcom@gmail.com",
+      displayText: "firdinaljuliandre20@gmail.com",
+      href: "mailto:firdinaljuliandre20@gmail.com",
       newTab: false,
       themeClass: "p3r-mail-gmail",
-      ariaLabel: "Email via Gmail"
+      ariaLabel: "Email firdinaljuliandre20@gmail.com"
     },
     {
-      id: "linkedin",
-      sender: "LinkedIn",
-      displayText: "linkedin.com/in/firdinal-juliandre",
-      href: "https://linkedin.com/in/firdinal-juliandre",
+      id: "whatsapp",
+      sender: "WhatsApp / Telepon",
+      displayText: "+62 851-5755-8469",
+      href: "https://wa.me/6285157558469",
       newTab: true,
-      themeClass: "p3r-mail-linkedin",
-      ariaLabel: "LinkedIn Profile"
-    },
-    {
-      id: "instagram",
-      sender: "Instagram",
-      displayText: "@ajogalehlauak",
-      href: "https://instagram.com/ajogalehlauak",
-      newTab: true,
-      themeClass: "p3r-mail-instagram",
-      ariaLabel: "Instagram Profile"
+      themeClass: "p3r-mail-whatsapp",
+      ariaLabel: "WhatsApp +62 851-5755-8469"
     },
     {
       id: "github",
@@ -44,7 +35,25 @@ export const contactPageData = {
       href: "https://github.com/RimuruTempestCkCK",
       newTab: true,
       themeClass: "p3r-mail-github",
-      ariaLabel: "GitHub Profile"
+      ariaLabel: "GitHub RimuruTempestCkCK"
+    },
+    {
+      id: "linkedin",
+      sender: "LinkedIn",
+      displayText: "linkedin.com/in/firdinal-juliandre",
+      href: "https://linkedin.com/in/firdinal-juliandre",
+      newTab: true,
+      themeClass: "p3r-mail-linkedin",
+      ariaLabel: "LinkedIn Firdinal Juliandre"
+    },
+    {
+      id: "instagram",
+      sender: "Instagram",
+      displayText: "@ajogalehlauak",
+      href: "https://instagram.com/ajogalehlauak",
+      newTab: true,
+      themeClass: "p3r-mail-instagram",
+      ariaLabel: "Instagram @ajogalehlauak"
     }
   ]
 };

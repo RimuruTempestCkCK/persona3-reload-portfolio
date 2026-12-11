@@ -785,15 +785,30 @@ body.contact-screen-active .side-number {
    PROJECT (S.Link Cards Stack)
    ========================================================================== */
 .slink-cards-container {
-  margin-left: 5vw;
+  margin-left: calc(5vw - 26px);
+  padding: 6px 56px 3.5rem 26px;
   --slink-skew: -22deg;
-  --card-height: clamp(70px, 9vh, 84px);
-  --card-gap: clamp(10px, 1.4vh, 15px);
+  --card-height: clamp(68px, 8.6vh, 82px);
+  --card-gap: clamp(10px, 1.3vh, 14px);
   display: flex;
   flex-direction: column;
   gap: var(--card-gap);
-  width: fit-content;
+  width: min(calc(100% - 5vw + 26px), 900px);
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #16cffb rgba(2, 11, 24, 0.6);
   position: relative;
+}
+
+.slink-cards-container::-webkit-scrollbar { width: 6px; }
+.slink-cards-container::-webkit-scrollbar-track { background: rgba(2, 11, 24, 0.6); }
+.slink-cards-container::-webkit-scrollbar-thumb {
+  background: #16cffb;
+  border-radius: 3px;
+  box-shadow: 0 0 6px rgba(22, 207, 251, 0.8);
 }
 
 .slink-card {
@@ -801,8 +816,9 @@ body.contact-screen-active .side-number {
   --card-unskew: 22deg;
   width: clamp(580px, 51.5vw, 760px);
   height: var(--card-height);
+  flex-shrink: 0;
   transform: skewX(var(--card-skew)) translateX(0px);
-  margin-left: calc(var(--card-idx, 0) * 0.45vw);
+  margin-left: calc(min(var(--card-idx, 0), 4) * 0.35vw);
   display: flex;
   flex-direction: row;
   cursor: pointer;
@@ -814,13 +830,8 @@ body.contact-screen-active .side-number {
   user-select: none;
   text-align: left;
   animation: slinkCardSlideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(min(var(--card-idx, 0), 6) * 45ms + 80ms);
 }
-
-.slink-card:nth-child(1) { animation-delay: 90ms; }
-.slink-card:nth-child(2) { animation-delay: 140ms; }
-.slink-card:nth-child(3) { animation-delay: 190ms; }
-.slink-card:nth-child(4) { animation-delay: 240ms; }
-.slink-card:nth-child(5) { animation-delay: 290ms; }
 
 @keyframes slinkCardSlideIn {
   0% {
@@ -1486,17 +1497,30 @@ body.contact-screen-active .side-number {
 .p3r-about-card {
   margin-left: 5vw;
   width: min(720px, 56vw);
+  max-height: calc(100vh - 250px);
+  max-height: calc(100dvh - 250px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #16cffb rgba(9, 13, 20, 0.6);
   background: #090d14;
   border: 1px solid #1c2433;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.96);
-  padding: 34px 40px;
+  padding: 30px 36px;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 20px;
   clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
   position: relative;
   pointer-events: auto;
   user-select: text;
+}
+
+.p3r-about-card::-webkit-scrollbar { width: 6px; }
+.p3r-about-card::-webkit-scrollbar-track { background: rgba(9, 13, 20, 0.6); }
+.p3r-about-card::-webkit-scrollbar-thumb {
+  background: #16cffb;
+  border-radius: 3px;
 }
 
 .p3r-about-card,
@@ -1558,9 +1582,85 @@ body.contact-screen-active .side-number {
 .p3r-about-title {
   font-family: var(--font-poppins), sans-serif;
   font-weight: 500;
+  color: #7de6fd;
+  font-size: 1rem;
+  margin-top: 2px;
+}
+
+.p3r-about-location {
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 400;
   color: #94a3b8;
-  font-size: 1.05rem;
-  margin-top: 3px;
+  font-size: 0.88rem;
+}
+
+.p3r-about-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.p3r-about-section-title {
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #16cffb;
+  border-bottom: 1px solid rgba(22, 207, 251, 0.25);
+  padding-bottom: 5px;
+  margin: 0;
+}
+
+.p3r-about-exp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.p3r-about-exp-item {
+  background: #111722;
+  border-left: 3px solid #16cffb;
+  padding: 11px 14px;
+  border-radius: 0 6px 6px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.p3r-about-exp-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.p3r-about-exp-role {
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: #ffffff;
+}
+
+.p3r-about-exp-period {
+  font-weight: 500;
+  font-size: 0.78rem;
+  color: #7de6fd;
+  white-space: nowrap;
+}
+
+.p3r-about-exp-org {
+  font-weight: 500;
+  font-size: 0.84rem;
+  color: #94a3b8;
+}
+
+.p3r-about-exp-desc {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+  margin: 3px 0 0 0;
 }
 
 .p3r-about-bio {
@@ -1750,6 +1850,7 @@ body.contact-screen-active .side-number {
 }
 
 .p3r-mail-gmail { background: #ea4335; color: #ffffff; }
+.p3r-mail-whatsapp { background: #1ebe5d; color: #ffffff; }
 .p3r-mail-github { background: #24292e; color: #ffffff; }
 .p3r-mail-instagram {
   background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
@@ -2094,6 +2195,8 @@ div[id*="server-footer-ad"] {
 
   .p3r-about-card {
     width: min(90vw, 660px);
+    max-height: none;
+    overflow: visible;
     margin-left: 5vw;
     padding: 26px 28px;
   }
@@ -2545,15 +2648,6 @@ div[id*="server-footer-ad"] {
 
 /* Short Desktop/Laptop Safety Scroll (e.g. 1366x768, 1280x720, 1024x768) */
 @media (min-width: 768px) and (max-height: 800px) {
-  .slink-cards-container {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    overflow-x: visible;
-    padding-right: 28px;
-    padding-bottom: 3.5rem;
-  }
-
   .p3r-about-left-column {
     overflow-y: auto;
     overflow-x: hidden;

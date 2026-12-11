@@ -5,7 +5,7 @@
 export const siteConfig = {
   title: "Firdinal Juliandre | Portfolio",
   description:
-    "Pixel-perfect recreation of Persona 3 Reload's Pause Menu built with Svelte.",
+    "Portofolio Firdinal Juliandre — Programmer, Web & Android Developer (ASP.NET, PHP, Laravel, Golang, Kotlin, SQL Server, MySQL).",
   themeColor: "#001233",
   favicon: "assets/favicon.png",
   profileName: "FIRDINAL JULIANDRE",
