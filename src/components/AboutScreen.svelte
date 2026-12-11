@@ -102,6 +102,30 @@
                       {#if item.desc}
                         <p class="p3r-about-exp-desc">{item.desc}</p>
                       {/if}
+                      {#if item.highlights?.length}
+                        <div class="p3r-about-exp-subblock">
+                          {#if item.highlightsHeading}
+                            <div class="p3r-about-exp-subheading">{item.highlightsHeading}</div>
+                          {/if}
+                          <ul class="p3r-about-exp-bullets">
+                            {#each item.highlights as point, idx (`${item.org}-hl-${idx}`)}
+                              <li>{point}</li>
+                            {/each}
+                          </ul>
+                        </div>
+                      {/if}
+                      {#if item.tech?.length}
+                        <div class="p3r-about-exp-tech-wrap">
+                          {#if item.techHeading}
+                            <div class="p3r-about-exp-subheading">{item.techHeading}</div>
+                          {/if}
+                          <div class="p3r-about-exp-tags">
+                            {#each item.tech as t (`${item.org}-tech-${t}`)}
+                              <span class="p3r-about-exp-tag">{t}</span>
+                            {/each}
+                          </div>
+                        </div>
+                      {/if}
                     </div>
                   {/each}
                 </div>

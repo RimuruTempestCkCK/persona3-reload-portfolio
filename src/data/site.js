@@ -5,7 +5,7 @@
 export const siteConfig = {
   title: "Firdinal Juliandre | Portfolio",
   description:
-    "Portofolio Firdinal Juliandre — Programmer, Web & Android Developer (ASP.NET, PHP, Laravel, Golang, Kotlin, SQL Server, MySQL).",
+    "Portofolio Firdinal Juliandre — Full-Stack Web & Android Developer (PHP, CodeIgniter 4, Laravel, React.js, ASP.NET, Golang, Kotlin, PostgreSQL, SQL Server, MySQL).",
   themeColor: "#001233",
   favicon: "assets/favicon.png",
   profileName: "FIRDINAL JULIANDRE",

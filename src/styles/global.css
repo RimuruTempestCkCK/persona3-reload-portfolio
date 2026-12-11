@@ -1663,6 +1663,53 @@ body.contact-screen-active .side-number {
   margin: 3px 0 0 0;
 }
 
+.p3r-about-exp-subblock,
+.p3r-about-exp-tech-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.p3r-about-exp-subheading {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  letter-spacing: 0.02em;
+}
+
+.p3r-about-exp-bullets {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #cbd5e1;
+  font-size: 0.82rem;
+  line-height: 1.52;
+}
+
+.p3r-about-exp-bullets li::marker {
+  color: #16cffb;
+}
+
+.p3r-about-exp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.p3r-about-exp-tag {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #e0f6ff;
+  background: rgba(22, 207, 251, 0.1);
+  border: 1px solid rgba(22, 207, 251, 0.32);
+  padding: 2px 8px;
+  border-radius: 4px;
+  line-height: 1.4;
+}
+
 .p3r-about-bio {
   display: flex;
   flex-direction: column;

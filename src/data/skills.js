@@ -1,6 +1,6 @@
 /**
  * Data Halaman SKILLS
- * Daftar keahlian teknis, database/API/mobile, soft skills, dan bahasa dari CV Firdinal Juliandre.
+ * Daftar keahlian full-stack web, database/API/mobile, engineering/soft skills, dan bahasa Firdinal Juliandre.
  */
 
 export const skillsPageData = {
@@ -13,14 +13,14 @@ export const skillsPageData = {
     {
       id: "backend",
       code: "01",
-      tabLabel: "WEB & BACKEND",
-      groupTitle: "BACKEND & WEB DEVELOPMENT",
+      tabLabel: "FULL-STACK WEB",
+      groupTitle: "WEB & FULL-STACK DEVELOPMENT",
       skills: [
-        { name: "C# & .NET Framework", level: 92 },
-        { name: "ASP.NET MVC", level: 92 },
-        { name: "PHP & Laravel", level: 90 },
-        { name: "JavaScript", level: 86 },
-        { name: "Golang (Gin Framework)", level: 82 }
+        { name: "PHP (CodeIgniter 4 & Laravel)", level: 92 },
+        { name: "JavaScript, React.js & Vite", level: 88 },
+        { name: "C#, ASP.NET MVC & .NET", level: 90 },
+        { name: "Golang (Gin Framework)", level: 82 },
+        { name: "HTML5, CSS3 & Bootstrap 5", level: 90 }
       ]
     },
     {
@@ -29,10 +29,10 @@ export const skillsPageData = {
       tabLabel: "DB, API & MOBILE",
       groupTitle: "DATABASE, API & MOBILE / AI",
       skills: [
-        { name: "REST & SOAP API Integration", level: 92 },
-        { name: "SQL Server", level: 90 },
-        { name: "MySQL", level: 90 },
-        { name: "Git, GitHub & Postman", level: 88 },
+        { name: "PostgreSQL & MS SQL Server", level: 92 },
+        { name: "MySQL", level: 92 },
+        { name: "REST API & Multi-Tenant Integration", level: 92 },
+        { name: "Git, GitHub & Postman", level: 90 },
         { name: "Kotlin (Android)", level: 85 },
         { name: "Python (AI & Computer Vision)", level: 80 }
       ]
@@ -41,15 +41,14 @@ export const skillsPageData = {
       id: "soft_skills",
       code: "03",
       tabLabel: "SOFT SKILLS",
-      groupTitle: "PROFESSIONAL & SOFT SKILLS",
+      groupTitle: "ENGINEERING & SOFT SKILLS",
       skills: [
-        { name: "Problem Solving", level: 92 },
+        { name: "Code Review, Audit & Refactoring", level: 92 },
+        { name: "Problem Solving & Troubleshooting", level: 92 },
         { name: "Teamwork & Collaboration", level: 92 },
-        { name: "Analytical Thinking", level: 90 },
+        { name: "Analytical & Critical Thinking", level: 90 },
         { name: "Adaptability", level: 90 },
-        { name: "Critical Thinking", level: 88 },
-        { name: "Communication", level: 88 },
-        { name: "Time Management", level: 88 }
+        { name: "Communication & Time Management", level: 88 }
       ]
     },
     {
