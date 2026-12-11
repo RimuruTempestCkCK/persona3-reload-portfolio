@@ -99,6 +99,7 @@ export const aboutPageData = {
     },
     {
       title: "PENDIDIKAN & ORGANISASI",
+      twoColumn: true,
       items: [
         {
           role: "S1 Sistem Informasi",

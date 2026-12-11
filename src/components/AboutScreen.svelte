@@ -89,7 +89,7 @@
             {#each aboutPageData.sections as section (section.title)}
               <div class="p3r-about-section">
                 <h3 class="p3r-about-section-title">{section.title}</h3>
-                <div class="p3r-about-exp-list">
+                <div class="p3r-about-exp-list" class:two-col={section.twoColumn}>
                   {#each section.items as item (`${section.title}-${item.role}-${item.org}`)}
                     <div class="p3r-about-exp-item">
                       <div class="p3r-about-exp-head">
@@ -107,7 +107,7 @@
                           {#if item.highlightsHeading}
                             <div class="p3r-about-exp-subheading">{item.highlightsHeading}</div>
                           {/if}
-                          <ul class="p3r-about-exp-bullets">
+                          <ul class="p3r-about-exp-bullets" class:two-col-bullets={item.highlights.length >= 4}>
                             {#each item.highlights as point, idx (`${item.org}-hl-${idx}`)}
                               <li>{point}</li>
                             {/each}

@@ -1488,7 +1488,7 @@ body.contact-screen-active .side-number {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: min(760px, 58vw);
+  max-width: min(1180px, 72vw);
   height: 100%;
   min-height: 0;
   pointer-events: auto;
@@ -1496,20 +1496,21 @@ body.contact-screen-active .side-number {
 
 .p3r-about-card {
   margin-left: 5vw;
-  width: min(720px, 56vw);
-  max-height: calc(100vh - 250px);
-  max-height: calc(100dvh - 250px);
+  width: min(1120px, 68vw);
+  max-height: calc(100vh - 225px);
+  max-height: calc(100dvh - 225px);
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: thin;
   scrollbar-color: #16cffb rgba(9, 13, 20, 0.6);
-  background: #090d14;
+  background: rgba(9, 13, 20, 0.92);
+  backdrop-filter: blur(6px);
   border: 1px solid #1c2433;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.96);
-  padding: 30px 36px;
+  padding: 26px 34px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
   clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
   position: relative;
   pointer-events: auto;
@@ -1531,19 +1532,19 @@ body.contact-screen-active .side-number {
 .p3r-about-card-inner {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
   width: 100%;
 }
 
 .p3r-about-top-row {
   display: flex;
-  gap: 24px;
+  gap: 20px;
   align-items: center;
 }
 
 .p3r-photo-box {
-  width: 130px;
-  height: 130px;
+  width: 104px;
+  height: 104px;
   flex-shrink: 0;
   border-radius: 12px;
   overflow: hidden;
@@ -1693,6 +1694,22 @@ body.contact-screen-active .side-number {
   color: #16cffb;
 }
 
+@media (min-width: 860px) {
+  .p3r-about-exp-list.two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .p3r-about-exp-bullets.two-col-bullets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 26px;
+  }
+}
+
 .p3r-about-exp-tags {
   display: flex;
   flex-wrap: wrap;
@@ -1767,19 +1784,21 @@ body.contact-screen-active .side-number {
   letter-spacing: 0.04em;
 }
 
-@media (max-height: 720px) {
+@media (min-width: 1024px) and (max-height: 760px) {
   .p3r-about-card {
-    padding: 16px 22px;
-    width: min(540px, 46vw);
+    padding: 20px 28px;
+    width: min(1120px, 70vw);
+    max-height: calc(100vh - 195px);
+    max-height: calc(100dvh - 195px);
     gap: 12px;
   }
   .p3r-photo-box {
-    width: 85px;
-    height: 85px;
+    width: 84px;
+    height: 84px;
   }
-  .p3r-about-card-inner { gap: 10px; }
+  .p3r-about-card-inner { gap: 12px; }
   .p3r-about-bio { gap: 8px; }
-  .p3r-about-p { font-size: 0.85rem; }
+  .p3r-about-p { font-size: 0.88rem; }
   .p3r-quote-text { font-size: 0.82rem; }
 }
 
@@ -2241,11 +2260,11 @@ div[id*="server-footer-ad"] {
   }
 
   .p3r-about-card {
-    width: min(90vw, 660px);
+    width: min(92vw, 900px);
     max-height: none;
     overflow: visible;
-    margin-left: 5vw;
-    padding: 26px 28px;
+    margin-left: 4vw;
+    padding: 24px 26px;
   }
 
   .p3r-contact-viewport {
@@ -2511,13 +2530,13 @@ div[id*="server-footer-ad"] {
   }
 
   .p3r-about-card {
-    width: calc(100% - 2rem);
-    max-width: 560px;
-    margin: 0 1rem;
+    width: calc(100% - 1.5rem);
+    max-width: 720px;
+    margin: 0 0.75rem;
     padding: 20px 18px;
     gap: 16px;
-    background: rgba(9, 13, 20, 0.8);
-    backdrop-filter: blur(2px);
+    background: rgba(9, 13, 20, 0.86);
+    backdrop-filter: blur(4px);
   }
 
   .p3r-about-top-row { gap: 14px; }
